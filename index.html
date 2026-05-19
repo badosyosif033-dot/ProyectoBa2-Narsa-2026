@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Narsa | Análisis de Marketing Estratégico 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --cafe-negro: #1a0a00;
+    --cafe-oscuro: #2d1507;
+    --cafe-medio: #5c2e0e;
+    --cafe-dorado: #c8922a;
+    --cafe-miel: #e8b84b;
+    --cafe-crema: #f5e6c8;
+    --cafe-claro: #fdf8f0;
+    --verde-selva: #2d5016;
+    --verde-claro: #4a7c1f;
+    --acento-rojo: #c0392b;
+    --texto-principal: #1a0a00;
+    --texto-secundario: #5c4a3a;
+    --blanco: #ffffff;
+    --sombra: 0 4px 24px rgba(26,10,0,0.15);
+    --sombra-grande: 0 12px 48px rgba(26,10,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cafe-claro);
+    color: var(--texto-principal);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--cafe-negro) 0%, var(--cafe-oscuro) 40%, var(--cafe-medio) 100%);
+    color: var(--blanco);
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8922a' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--cafe-dorado);
+    color: var(--cafe-negro);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--cafe-miel); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--cafe-crema);
+    opacity: 0.85;
+    margin-bottom: 30px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex; gap: 30px; flex-wrap: wrap;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; color: var(--cafe-crema); opacity: 0.7;
+  }
+  .hero-meta span::before { content: '▸ '; color: var(--cafe-dorado); }
+  .hero-logo { height: 56px; margin-bottom: 28px; filter: brightness(0) invert(1); opacity: 0.9; }
+  .elaborado {
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: rgba(200,146,42,0.15);
+    border-left: 3px solid var(--cafe-dorado);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--cafe-crema);
+    display: inline-block;
+  }
+  .elaborado strong { color: var(--cafe-miel); }
+
+  /* ===== PROPUESTA ESTILOS ===== */
+  .prop-cover {
+    background: linear-gradient(150deg, var(--cafe-negro) 0%, var(--cafe-oscuro) 60%, #3d2010 100%);
+    color: var(--cafe-crema);
+    padding: 80px 40px;
+    position: relative; overflow: hidden;
+    border-top: 3px solid var(--cafe-dorado);
+  }
+  .prop-cover::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(200,146,42,0.03) 38px, rgba(200,146,42,0.03) 39px);
+    pointer-events: none;
+  }
+  .prop-cover-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .prop-cover-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 50px; }
+  .prop-cover-logo { height: 50px; filter: brightness(0) invert(1); opacity: 0.85; }
+  .prop-cover-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--cafe-dorado); text-transform: uppercase; border: 1px solid rgba(200,146,42,0.35); padding: 6px 14px; border-radius: 2px; }
+  .prop-cover-h { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 900; line-height: 1.1; margin-bottom: 14px; }
+  .prop-cover-h em { color: var(--cafe-miel); font-style: italic; }
+  .prop-cover-sub { font-size: 1rem; color: rgba(245,230,200,0.7); line-height: 1.7; max-width: 580px; margin-bottom: 36px; }
+  .prop-cover-divider { width: 56px; height: 2px; background: var(--cafe-dorado); margin-bottom: 36px; }
+  .prop-cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+  .prop-cover-from { font-size: 13px; color: rgba(245,230,200,0.55); line-height: 1.9; }
+  .prop-cover-from strong { display: block; font-size: 16px; color: var(--cafe-crema); font-weight: 600; margin-bottom: 2px; }
+  .prop-price-badge { background: rgba(200,146,42,0.15); border: 1px solid rgba(200,146,42,0.4); padding: 18px 28px; border-radius: 6px; text-align: right; }
+  .prop-price-val { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--cafe-miel); }
+  .prop-price-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: rgba(245,230,200,0.4); text-transform: uppercase; margin-top: 4px; }
+
+  .prop-section { padding: 60px 40px; }
+  .prop-section-alt { background: #f0e8d8; }
+  .prop-inner { max-width: 1200px; margin: 0 auto; }
+
+  .prop-intro { background: var(--cafe-negro); color: var(--cafe-crema); border-radius: 12px; padding: 40px; margin-bottom: 48px; position: relative; overflow: hidden; }
+  .prop-intro::after { content: ''; position: absolute; top: 0; right: 0; width: 200px; height: 200px; background: radial-gradient(circle at 100% 0%, rgba(200,146,42,0.12), transparent 70%); pointer-events: none; }
+  .prop-intro-quote { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic; line-height: 1.7; color: var(--cafe-miel); margin-bottom: 18px; border-left: 3px solid var(--cafe-dorado); padding-left: 20px; }
+  .prop-intro-body { font-size: 0.9rem; line-height: 1.8; color: rgba(245,230,200,0.75); }
+
+  .prop-summary-bar { background: var(--cafe-oscuro); border-radius: 10px; padding: 22px 28px; display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 48px; }
+  .prop-sum-item { flex: 1; min-width: 130px; padding: 0 24px; border-right: 1px solid rgba(245,230,200,0.08); }
+  .prop-sum-item:first-child { padding-left: 0; }
+  .prop-sum-item:last-child { border-right: none; }
+  .prop-sum-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; color: rgba(245,230,200,0.4); text-transform: uppercase; margin-bottom: 6px; }
+  .prop-sum-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--cafe-miel); }
+
+  .prop-why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 48px; }
+  .prop-why-card { background: var(--blanco); border-radius: 10px; padding: 24px; box-shadow: var(--sombra); border-top: 3px solid var(--cafe-dorado); }
+  .prop-why-title { font-weight: 700; font-size: 0.95rem; color: var(--cafe-oscuro); margin-bottom: 8px; }
+  .prop-why-body { font-size: 0.84rem; color: var(--texto-secundario); line-height: 1.65; }
+
+  .prop-service-block { margin-bottom: 16px; border-radius: 10px; overflow: hidden; box-shadow: var(--sombra); }
+  .prop-service-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; cursor: pointer; background: var(--cafe-oscuro); color: var(--cafe-crema); transition: background 0.2s; user-select: none; }
+  .prop-service-header:hover { background: var(--cafe-medio); }
+  .prop-service-left { display: flex; align-items: center; gap: 14px; }
+  .prop-service-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .prop-service-sub { font-size: 11px; letter-spacing: 1px; opacity: 0.55; font-family: 'Space Mono', monospace; margin-top: 2px; }
+  .prop-service-price-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--cafe-miel); }
+  .prop-service-price-label { font-size: 10px; opacity: 0.5; font-family: 'Space Mono', monospace; text-align: right; }
+  .prop-service-arrow { font-size: 12px; opacity: 0.5; transition: transform 0.3s; flex-shrink: 0; margin-left: 12px; }
+  .prop-service-arrow.open { transform: rotate(180deg); }
+  .prop-service-body { background: var(--blanco); max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; padding: 0 28px; }
+  .prop-service-body.open { max-height: 500px; padding: 24px 28px; }
+  .prop-deliverables { list-style: none; }
+  .prop-deliverables li { font-size: 0.87rem; color: var(--texto-principal); line-height: 1.6; padding: 8px 0; border-bottom: 1px solid rgba(92,46,14,0.06); display: flex; gap: 10px; }
+  .prop-deliverables li:last-child { border-bottom: none; }
+  .prop-check { color: var(--cafe-dorado); flex-shrink: 0; margin-top: 1px; }
+  .prop-hrs { margin-top: 14px; padding: 10px 16px; background: var(--cafe-crema); border-radius: 6px; font-size: 0.81rem; color: var(--texto-secundario); font-family: 'Space Mono', monospace; }
+
+  .prop-plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+  .prop-plan { border-radius: 12px; padding: 28px 24px; position: relative; }
+  .prop-plan.esencial { background: var(--blanco); border: 1.5px solid rgba(92,46,14,0.12); }
+  .prop-plan.profesional { background: var(--cafe-oscuro); color: var(--cafe-crema); }
+  .prop-plan.growth { background: var(--cafe-negro); color: var(--cafe-crema); }
+  .prop-plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+  .prop-plan.profesional .prop-plan-badge { background: var(--cafe-dorado); color: var(--cafe-negro); }
+  .prop-plan.growth .prop-plan-badge { background: var(--cafe-miel); color: var(--cafe-negro); }
+  .prop-plan-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+  .prop-plan.esencial .prop-plan-name { color: var(--cafe-oscuro); }
+  .prop-plan-price { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; line-height: 1; margin: 14px 0 4px; }
+  .prop-plan.esencial .prop-plan-price { color: var(--cafe-oscuro); }
+  .prop-plan.profesional .prop-plan-price, .prop-plan.growth .prop-plan-price { color: var(--cafe-miel); }
+  .prop-plan-currency { font-size: 0.82rem; opacity: 0.6; margin-bottom: 16px; }
+  .prop-plan-list { list-style: none; font-size: 0.83rem; line-height: 1.5; }
+  .prop-plan-list li { padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; gap: 8px; align-items: flex-start; }
+  .prop-plan.profesional .prop-plan-list li, .prop-plan.growth .prop-plan-list li { border-color: rgba(255,255,255,0.07); }
+  .prop-tick { color: var(--cafe-dorado); flex-shrink: 0; }
+  .prop-cross { color: rgba(0,0,0,0.2); flex-shrink: 0; }
+  .prop-plan.profesional .prop-cross, .prop-plan.growth .prop-cross { color: rgba(255,255,255,0.2); }
+  .prop-plan-hrs { margin-top: 16px; padding: 10px 12px; border-radius: 6px; font-size: 0.8rem; font-family: 'Space Mono', monospace; text-align: center; }
+  .prop-plan.esencial .prop-plan-hrs { background: var(--cafe-crema); color: var(--texto-secundario); }
+  .prop-plan.profesional .prop-plan-hrs { background: rgba(200,146,42,0.2); color: var(--cafe-miel); }
+  .prop-plan.growth .prop-plan-hrs { background: rgba(200,146,42,0.12); color: var(--cafe-miel); }
+
+  .prop-adicion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+  .prop-adicion { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--blanco); border: 1px solid rgba(92,46,14,0.1); border-radius: 8px; }
+  .prop-adicion-name { font-size: 0.88rem; font-weight: 600; color: var(--cafe-oscuro); }
+  .prop-adicion-desc { font-size: 0.78rem; color: var(--texto-secundario); margin-top: 2px; }
+  .prop-adicion-price { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--cafe-dorado); text-align: right; white-space: nowrap; margin-left: 16px; flex-shrink: 0; }
+
+  .prop-justif-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 48px; }
+  .prop-justif-card { padding: 22px; background: var(--blanco); border-radius: 10px; border-left: 3px solid var(--cafe-dorado); box-shadow: var(--sombra); }
+  .prop-justif-title { font-weight: 700; font-size: 0.9rem; color: var(--cafe-oscuro); margin-bottom: 8px; }
+  .prop-justif-body { font-size: 0.83rem; color: var(--texto-secundario); line-height: 1.65; }
+
+  .prop-cond-block { background: var(--cafe-crema); border-radius: 12px; padding: 36px 40px; margin-bottom: 48px; border-left: 4px solid var(--cafe-dorado); }
+  .prop-cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .prop-cond-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--cafe-dorado); text-transform: uppercase; margin-bottom: 4px; }
+  .prop-cond-val { font-size: 0.88rem; color: var(--texto-principal); line-height: 1.55; }
+
+  .prop-firma { background: var(--cafe-negro); color: var(--cafe-crema); border-radius: 12px; padding: 44px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; }
+  .prop-firma-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--cafe-miel); }
+  .prop-firma-role { font-size: 0.88rem; color: rgba(245,230,200,0.6); margin-top: 4px; }
+  .prop-firma-contact { margin-top: 18px; font-size: 0.88rem; color: rgba(245,230,200,0.7); line-height: 2; }
+  .prop-firma-contact a { color: var(--cafe-dorado); text-decoration: none; }
+  .prop-firma-right { text-align: right; }
+  .prop-firma-for { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: rgba(245,230,200,0.3); text-transform: uppercase; margin-bottom: 10px; }
+  .prop-firma-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+  .prop-firma-brand img { height: 44px; filter: brightness(0) invert(1); opacity: 0.85; }
+  .prop-firma-total { margin-top: 18px; padding: 16px 22px; background: rgba(200,146,42,0.15); border: 1px solid rgba(200,146,42,0.35); border-radius: 6px; }
+  .prop-firma-total-label { font-size: 10px; letter-spacing: 2px; color: rgba(245,230,200,0.4); font-family: 'Space Mono', monospace; text-transform: uppercase; }
+  .prop-firma-total-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--cafe-miel); }
+
+  @media (max-width: 768px) {
+    .prop-plans { grid-template-columns: 1fr; }
+    .prop-cond-grid { grid-template-columns: 1fr; }
+    .prop-adicion-grid { grid-template-columns: 1fr; }
+    .prop-firma { flex-direction: column; }
+    .prop-firma-right { text-align: left; }
+    .prop-cover { padding: 50px 20px; }
+    .prop-section { padding: 40px 20px; }
+    .prop-summary-bar { flex-direction: column; gap: 12px; }
+    .prop-sum-item { padding: 0; border-right: none; border-bottom: 1px solid rgba(245,230,200,0.08); padding-bottom: 10px; }
+  }
+
+  /* ===== NAV ===== */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--cafe-negro);
+    border-bottom: 2px solid var(--cafe-dorado);
+    padding: 0 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 0; }
+  .nav-btn {
+    padding: 14px 18px;
+    background: none; border: none;
+    color: var(--cafe-crema); opacity: 0.65;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--cafe-miel); opacity: 1;
+    border-bottom-color: var(--cafe-dorado);
+  }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 60px 20px; }
+  .section-alt { background: #f0e8d8; }
+
+  .section-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(92,46,14,0.15);
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    color: var(--cafe-dorado); text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700; color: var(--cafe-oscuro);
+    line-height: 1.2;
+  }
+  .section-desc {
+    margin-top: 10px; color: var(--texto-secundario);
+    font-size: 0.95rem; line-height: 1.7; max-width: 700px;
+  }
+
+  /* ===== TABS ===== */
+  .tab-group { margin-bottom: 30px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 18px;
+    border: 1.5px solid var(--cafe-dorado);
+    background: transparent;
+    color: var(--cafe-medio);
+    border-radius: 4px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--cafe-dorado); color: var(--cafe-negro); font-weight: 600;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== CARDS ===== */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--blanco);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--cafe-dorado);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--sombra-grande); }
+  .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--cafe-oscuro); margin-bottom: 8px; }
+  .card-body { font-size: 0.88rem; color: var(--texto-secundario); line-height: 1.6; }
+
+  /* ===== FODA ===== */
+  .foda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .foda-cell {
+    padding: 28px;
+    border-radius: 10px;
+    min-height: 220px;
+  }
+  .foda-cell.f { background: linear-gradient(135deg, #1e4d1a, #2d6e24); color: white; }
+  .foda-cell.o { background: linear-gradient(135deg, #0d3d6e, #1a5fa8); color: white; }
+  .foda-cell.d { background: linear-gradient(135deg, #8b3a00, #c05200); color: white; }
+  .foda-cell.a { background: linear-gradient(135deg, #6b1a1a, #a02020); color: white; }
+  .foda-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 3px; opacity: 0.75;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .foda-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 14px;
+  }
+  .foda-list { list-style: none; }
+  .foda-list li {
+    font-size: 0.85rem; line-height: 1.5; margin-bottom: 7px; opacity: 0.92;
+    padding-left: 16px; position: relative;
+  }
+  .foda-list li::before { content: '▸'; position: absolute; left: 0; opacity: 0.7; }
+
+  /* ===== PESTEL ===== */
+  .pestel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .pestel-card {
+    background: var(--blanco);
+    border-radius: 10px; padding: 24px;
+    box-shadow: var(--sombra);
+    border-top: 4px solid var(--cafe-dorado);
+  }
+  .pestel-letter {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    margin-bottom: 14px; color: white;
+  }
+  .pestel-title { font-weight: 700; font-size: 1rem; color: var(--cafe-oscuro); margin-bottom: 10px; }
+  .pestel-content { font-size: 0.85rem; color: var(--texto-secundario); line-height: 1.7; }
+  .pestel-item { margin-bottom: 6px; padding-left: 12px; border-left: 2px solid var(--cafe-crema); }
+
+  /* ===== CHARTS ===== */
+  .chart-wrap {
+    background: var(--blanco);
+    border-radius: 12px; padding: 28px;
+    box-shadow: var(--sombra);
+    margin-bottom: 24px;
+  }
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--cafe-oscuro);
+    margin-bottom: 6px;
+  }
+  .chart-subtitle { font-size: 0.8rem; color: var(--texto-secundario); margin-bottom: 20px; }
+  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* ===== RADAR ===== */
+  .big-chart { max-width: 500px; margin: 0 auto; }
+
+  /* ===== 4P ===== */
+  .cuatrops { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .p-card {
+    background: var(--blanco); border-radius: 12px;
+    padding: 28px; box-shadow: var(--sombra);
+    position: relative; overflow: hidden;
+  }
+  .p-card::before {
+    content: attr(data-p);
+    position: absolute; top: -10px; right: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; font-weight: 900;
+    color: var(--cafe-crema); opacity: 0.5;
+    line-height: 1; pointer-events: none;
+  }
+  .p-icon { font-size: 2.2rem; margin-bottom: 10px; }
+  .p-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--cafe-oscuro); margin-bottom: 14px; }
+  .p-list { list-style: none; }
+  .p-list li { font-size: 0.87rem; color: var(--texto-secundario); line-height: 1.5; margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .p-list li::before { content: '●'; position: absolute; left: 0; color: var(--cafe-dorado); font-size: 8px; top: 4px; }
+
+  /* ===== COMPETENCIA ===== */
+  .comp-table { width: 100%; border-collapse: collapse; background: var(--blanco); border-radius: 10px; overflow: hidden; box-shadow: var(--sombra); }
+  .comp-table th {
+    background: var(--cafe-oscuro); color: var(--cafe-crema);
+    padding: 14px 16px; text-align: left;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  }
+  .comp-table td { padding: 14px 16px; font-size: 13px; border-bottom: 1px solid #f0e8d8; vertical-align: top; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr.highlight td { background: #fff8e8; font-weight: 600; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .badge-direct { background: #ffe0cc; color: #8b3a00; }
+  .badge-indirect { background: #cce8ff; color: #0d3d6e; }
+  .badge-general { background: #e0f0cc; color: #1e4d1a; }
+  .badge-narsa { background: var(--cafe-dorado); color: var(--cafe-negro); }
+  .score-bar { background: #f0e8d8; border-radius: 4px; height: 8px; margin-top: 4px; overflow: hidden; }
+  .score-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cafe-dorado), var(--cafe-miel)); transition: width 1s ease; }
+
+  /* ===== ESTRATEGIA ===== */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--cafe-dorado), var(--verde-claro)); }
+  .timeline-item { position: relative; margin-bottom: 36px; }
+  .timeline-dot {
+    position: absolute; left: -34px; top: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--cafe-dorado); border: 3px solid var(--cafe-claro);
+    box-shadow: 0 0 0 2px var(--cafe-dorado);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; color: var(--cafe-negro); font-weight: 700;
+  }
+  .timeline-phase {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--cafe-dorado); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .timeline-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--cafe-oscuro); margin-bottom: 10px; }
+  .timeline-body { font-size: 0.87rem; color: var(--texto-secundario); line-height: 1.7; }
+  .timeline-kpis { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .kpi-tag { background: var(--cafe-crema); border: 1px solid var(--cafe-dorado); color: var(--cafe-oscuro); font-size: 11px; padding: 4px 10px; border-radius: 3px; font-weight: 600; }
+
+  /* ===== CONTENT SOCIAL ===== */
+  .social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .social-card {
+    background: var(--blanco); border-radius: 12px;
+    padding: 24px; box-shadow: var(--sombra);
+    border-top: 4px solid;
+  }
+  .social-card.ig { border-color: #e1306c; }
+  .social-card.fb { border-color: #1877f2; }
+  .social-card.tt { border-color: #000; }
+  .social-card.li { border-color: #0077b5; }
+  .social-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .social-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; }
+  .social-icon.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .social-icon.fb { background: #1877f2; }
+  .social-icon.tt { background: #000; }
+  .social-icon.li { background: #0077b5; }
+  .social-name { font-weight: 700; font-size: 15px; }
+  .social-handle { font-size: 12px; color: var(--texto-secundario); }
+  .social-stat { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+  .social-stat .val { font-weight: 700; color: var(--cafe-oscuro); }
+  .social-content-type { margin-top: 14px; }
+  .content-tag { display: inline-block; margin: 3px; padding: 4px 10px; border-radius: 20px; font-size: 11px; background: var(--cafe-crema); color: var(--cafe-medio); border: 1px solid rgba(92,46,14,0.2); }
+
+  /* ===== AMOFHIT ===== */
+  .amofhit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .amofhit-card { background: var(--blanco); border-radius: 10px; padding: 22px; box-shadow: var(--sombra); }
+  .amofhit-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .amofhit-letter { width: 44px; height: 44px; border-radius: 8px; background: var(--cafe-oscuro); color: var(--cafe-miel); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; flex-shrink: 0; }
+  .amofhit-name { font-weight: 700; font-size: 0.95rem; color: var(--cafe-oscuro); }
+  .amofhit-full { font-size: 11px; color: var(--texto-secundario); }
+  .rating-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .rating-label { font-size: 12px; width: 110px; color: var(--texto-secundario); flex-shrink: 0; }
+  .rating-track { flex: 1; background: #f0e8d8; border-radius: 4px; height: 8px; overflow: hidden; }
+  .rating-fill { height: 100%; border-radius: 4px; }
+  .rating-num { font-size: 11px; font-weight: 700; width: 24px; text-align: right; color: var(--cafe-oscuro); }
+
+  /* ===== GROWTH HACKING ===== */
+  .growth-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .growth-card { background: var(--cafe-oscuro); color: var(--cafe-crema); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; }
+  .growth-card::after { content: attr(data-emoji); position: absolute; bottom: -10px; right: 10px; font-size: 5rem; opacity: 0.1; }
+  .growth-num { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--cafe-dorado); margin-bottom: 8px; }
+  .growth-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--cafe-miel); margin-bottom: 10px; }
+  .growth-body { font-size: 0.84rem; line-height: 1.6; opacity: 0.85; }
+
+  /* ===== BRANDING ===== */
+  .brand-section { background: linear-gradient(135deg, var(--cafe-negro), var(--cafe-oscuro)); color: var(--cafe-crema); border-radius: 14px; padding: 40px; margin-bottom: 24px; }
+  .brand-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--cafe-miel); margin-bottom: 20px; }
+  .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .brand-item { border-left: 2px solid var(--cafe-dorado); padding-left: 16px; }
+  .brand-item-title { font-weight: 700; color: var(--cafe-miel); margin-bottom: 6px; font-size: 14px; }
+  .brand-item-body { font-size: 13px; opacity: 0.8; line-height: 1.6; }
+
+  /* ===== PAID MEDIA ===== */
+  .paid-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .paid-block { background: var(--blanco); border-radius: 10px; padding: 24px; box-shadow: var(--sombra); }
+  .paid-block-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--cafe-oscuro); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .budget-table { width: 100%; font-size: 13px; }
+  .budget-table th { text-align: left; font-size: 11px; color: var(--texto-secundario); padding-bottom: 8px; border-bottom: 1px solid #f0e8d8; }
+  .budget-table td { padding: 8px 0; border-bottom: 1px solid #f9f4ed; }
+
+  /* ===== MARKETING COMPARATIVO ===== */
+  .comp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trad-card { background: linear-gradient(160deg, #1e4d1a, #2d6e24); color: white; border-radius: 12px; padding: 28px; }
+  .digital-card { background: linear-gradient(160deg, #0d3d6e, #1a5fa8); color: white; border-radius: 12px; padding: 28px; }
+  .mkt-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 18px; }
+  .mkt-item { margin-bottom: 10px; padding: 10px 14px; background: rgba(255,255,255,0.1); border-radius: 6px; font-size: 13px; line-height: 1.5; }
+  .mkt-item strong { display: block; font-size: 12px; opacity: 0.7; margin-bottom: 2px; }
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
+  .filter-label { font-size: 12px; color: var(--texto-secundario); margin-right: 4px; }
+  .filter-btn {
+    padding: 6px 14px; border: 1px solid var(--cafe-dorado);
+    background: transparent; color: var(--cafe-medio);
+    border-radius: 20px; font-size: 12px; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--cafe-dorado); color: var(--cafe-negro); }
+
+  /* ===== METRIC BOXES ===== */
+  .metrics-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+  .metric-box {
+    background: var(--blanco); border-radius: 10px; padding: 20px 24px;
+    box-shadow: var(--sombra); flex: 1; min-width: 160px;
+    border-bottom: 3px solid var(--cafe-dorado);
+  }
+  .metric-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--cafe-oscuro); }
+  .metric-label { font-size: 12px; color: var(--texto-secundario); margin-top: 2px; }
+  .metric-trend { font-size: 11px; color: #1e8a3f; margin-top: 4px; font-weight: 600; }
+  .metric-trend.down { color: #c0392b; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--cafe-negro); color: var(--cafe-crema);
+    padding: 40px; text-align: center;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--cafe-miel); margin-bottom: 10px; }
+  .footer-meta { font-size: 12px; opacity: 0.6; line-height: 1.8; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .foda-grid, .cuatrops, .chart-grid-2, .paid-cols, .comp-cols { grid-template-columns: 1fr; }
+    .hero { padding: 50px 20px 40px; }
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== TOOLTIP ===== */
+  .tooltip-wrap { position: relative; cursor: help; }
+  .tooltip-wrap:hover .tooltip-box { display: block; }
+  .tooltip-box {
+    display: none; position: absolute; bottom: 125%; left: 0;
+    background: var(--cafe-negro); color: var(--cafe-crema);
+    font-size: 12px; padding: 8px 12px; border-radius: 6px;
+    width: 220px; z-index: 10; line-height: 1.5;
+    box-shadow: var(--sombra);
+  }
+
+  /* ===== PROGRESS RING ===== */
+  .ring-wrap { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+  .ring-item { text-align: center; }
+  .ring-item svg { transform: rotate(-90deg); }
+  .ring-label { font-size: 12px; color: var(--texto-secundario); margin-top: 6px; }
+  .ring-val { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: var(--cafe-oscuro); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <img src="https://narsa.com.pe/web/1662525573.png" alt="Logo Narsa" class="hero-logo">
+    <div class="hero-badge">Análisis Estratégico Completo — Mayo 2026</div>
+    <h1>Café <span>Narsa</span><br>Plan de Marketing</h1>
+    <p class="hero-subtitle">Análisis integral de posicionamiento, crecimiento y estrategia de marca para Negociaciones Agroindustrial Arévalo S.A. — Selva Central del Perú</p>
+    <div class="hero-meta">
+      <span>Chanchamayo, Junín</span>
+      <span>FODA + PESTEL + AMOFHIT</span>
+      <span>4P + Growth Hacking</span>
+      <span>Marketing 360°</span>
+      <span>Plan 2026–2028</span>
+    </div>
+    <div class="elaborado">
+      📋 <strong>Elaborado por:</strong> Yosif Bados &amp; Germix Bados &nbsp;|&nbsp; Mayo 2026 &nbsp;|&nbsp; Datos verificados con fuentes primarias y secundarias
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-btn" onclick="showSection('foda')">FODA</button>
+    <button class="nav-btn" onclick="showSection('pestel')">PESTEL</button>
+    <button class="nav-btn" onclick="showSection('4p')">4P Marketing</button>
+    <button class="nav-btn" onclick="showSection('amofhit')">AMOFHIT</button>
+    <button class="nav-btn" onclick="showSection('branding')">Branding</button>
+    <button class="nav-btn" onclick="showSection('contenido')">Contenido</button>
+    <button class="nav-btn" onclick="showSection('paidmedia')">Paid Media</button>
+    <button class="nav-btn" onclick="showSection('growth')">Growth</button>
+    <button class="nav-btn" onclick="showSection('competencia')">Competencia</button>
+    <button class="nav-btn" onclick="showSection('estrategia')">Plan Estratégico</button>
+    <button class="nav-btn" onclick="showSection('mkt360')">Mkt 360°</button>
+    <button class="nav-btn" onclick="showSection('propuesta')" style="border-left: 2px solid var(--cafe-dorado); margin-left: 8px; color: var(--cafe-miel);">Propuesta Comercial</button>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- SECCIÓN OVERVIEW -->
+<!-- ============================================================ -->
+<div id="sec-overview" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Ficha de Marca</div>
+      <h2 class="section-title">¿Quién es Café Narsa?</h2>
+      <p class="section-desc">Negociaciones Agroindustrial Arévalo S.A. es una empresa privada con más de 30 años en la cadena de valor del café peruano, con base en Chanchamayo, Junín — corazón de la Selva Central.</p>
+    </div>
+
+    <div class="metrics-row reveal">
+      <div class="metric-box">
+        <div class="metric-val">30+</div>
+        <div class="metric-label">Años en el sector cafetalero</div>
+        <div class="metric-trend">↗ Trayectoria consolidada</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">3,000+</div>
+        <div class="metric-label">Familias productoras</div>
+        <div class="metric-trend">↗ Red en crecimiento</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">8,000+</div>
+        <div class="metric-label">Hectáreas de cafetales</div>
+        <div class="metric-trend">↗ Variedades arábicas</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">90+</div>
+        <div class="metric-label">Puntos SCA (microlotes)</div>
+        <div class="metric-trend">↗ Calidad taza superior</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">$438</div>
+        <div class="metric-label">USD/quintal mayo 2025</div>
+        <div class="metric-trend">↗ Máximo histórico 50 años</div>
+      </div>
+    </div>
+
+    <div class="card-grid reveal">
+      <div class="card">
+        <div class="card-icon">🏭</div>
+        <div class="card-title">Identidad Corporativa</div>
+        <div class="card-body">Razón Social: Negociaciones Agroindustrial Arévalo S.A. (NARSA). RUC: 20365581569. Sede: Av. Fray Jerónimo Jiménez N° 1601-1603, Chanchamayo, Junín. Fundador: Julio Arévalo Tello, presidente de CLUSCAFÉ.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Misión</div>
+        <div class="card-body">Generar valores distintivos en productos y servicios para clientes conscientes, a partir de personas comprometidas con la caficultura peruana y el desarrollo sostenible.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔭</div>
+        <div class="card-title">Visión</div>
+        <div class="card-body">Ser una corporación peruana, referente en agronegocios competitivos y comunidades sostenibles a nivel nacional e internacional.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌿</div>
+        <div class="card-title">Propuesta de Valor</div>
+        <div class="card-body">Café especial de la Selva Central con más de 90 puntos SCA, producido bajo los 7 principios de Ecoeficiencia. Presenta cafés Lavado, Honey y Natural, para exportación y consumo en cafeterías de especialidad.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <div class="card-title">Portafolio Actual</div>
+        <div class="card-body">• Café verde en grano (exportación) • Micro lotes +90 SCA • Tostado y molido en grano (B2B/B2C) • Procesados: Lavado, Honey y Natural • Programa Caficultura Inteligente (PCI NARSA)</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <div class="card-title">Contexto de Mercado 2025-26</div>
+        <div class="card-body">Perú exportó USD 1,100M en café en 2024. Precios récord históricos: $438/quintal (mayo 2025). Consumo interno proyectado 1.4 kg per cápita 2025. El 35% de producción nacional viene de Selva Central.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;" class="reveal">
+      <div class="chart-grid-2">
+        <div class="chart-wrap">
+          <div class="chart-title">Producción de Café Peruano 2022–2026 (Sacos 60kg)</div>
+          <div class="chart-subtitle">Fuente: Cámara Peruana del Café y Cacao, MIDAGRI 2025</div>
+          <canvas id="produccionChart" height="200"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-title">Precios Internacionales Café (USD/quintal)</div>
+          <div class="chart-subtitle">Volatilidad histórica — contexto favorable para productores de calidad</div>
+          <canvas id="preciosChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Participación de Mercado Café en Perú — Marcas Líderes</div>
+        <div class="chart-subtitle">Mercado de café tostado molido y soluble. Oportunidad masiva para Narsa en el nicho premium/especialidad</div>
+        <div style="max-width: 420px; margin: 0 auto;">
+          <canvas id="marketShare" height="280"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FODA -->
+<!-- ============================================================ -->
+<div id="sec-foda" class="section section-alt" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Análisis Interno y Externo</div>
+      <h2 class="section-title">Análisis FODA</h2>
+      <p class="section-desc">Matriz estratégica actualizada a Mayo 2026 para Café Narsa. Combina la evaluación interna (Fortalezas/Debilidades) con el entorno externo (Oportunidades/Amenazas).</p>
+    </div>
+    <div class="foda-grid reveal">
+      <div class="foda-cell f">
+        <div class="foda-label">Factor Interno Positivo</div>
+        <div class="foda-title">💪 Fortalezas</div>
+        <ul class="foda-list">
+          <li>+30 años de experiencia en la cadena de valor cafetalera de la Selva Central</li>
+          <li>Red de 3,000+ familias productoras organizadas y +8,000 has de cafetales</li>
+          <li>Microlotes con puntuación SCA superior a 90 puntos — estándar de café especial de clase mundial</li>
+          <li>Certificación Ecoeficiencia (7 principios): diferenciación sostenible ante mercados exigentes</li>
+          <li>Programa Caficultura Inteligente (PCI NARSA) como modelo de innovación agrícola</li>
+          <li>Liderazgo en CLUSCAFÉ: poder de convocatoria y articulación sectorial</li>
+          <li>Procesos de beneficio húmedo ecológico (Lavado, Honey, Natural)</li>
+          <li>Trazabilidad completa: del campo a la taza, en variedades arábicas de altura +1,500 msnm</li>
+          <li>Presencia en canales B2B (cafeterías de especialidad) y exportación</li>
+        </ul>
+      </div>
+      <div class="foda-cell o">
+        <div class="foda-label">Factor Externo Positivo</div>
+        <div class="foda-title">🚀 Oportunidades</div>
+        <ul class="foda-list">
+          <li>Precios históricos récord: $438/quintal (mayo 2025), mayor en 50 años</li>
+          <li>Boom del café de especialidad en Lima y ciudades del interior (+15% consumo cappuccino 5 años)</li>
+          <li>Consumo interno proyectado en crecimiento: 1.4 kg per cápita 2025</li>
+          <li>Demanda global de cafés orgánicos y de comercio justo — Perú líder mundial en café orgánico certificado (+85,000 has)</li>
+          <li>Regulaciones EU sobre sostenibilidad (EUDR) favorecen a productores trazables como Narsa</li>
+          <li>Plataformas de e-commerce y DTC (Direct to Consumer) abren canal digital sin intermediarios</li>
+          <li>Tendencia del "origen único" en redes sociales — TikTok, Instagram del café peruano en auge</li>
+          <li>Turismo cafetalero (Chanchamayo) como canal de visibilidad y experiencia de marca</li>
+          <li>Expocafé y ferias nacionales para visibilidad institucional y B2B</li>
+          <li>Consolidación del sector: cooperativas en riesgo ceden espacio a marcas privadas organizadas</li>
+        </ul>
+      </div>
+      <div class="foda-cell d">
+        <div class="foda-label">Factor Interno Negativo</div>
+        <div class="foda-title">⚠️ Debilidades</div>
+        <ul class="foda-list">
+          <li>Marca Narsa con baja presencia digital y reconocimiento limitado en consumidor final nacional</li>
+          <li>Sin canal de venta directa B2C consolidado (e-commerce propio)</li>
+          <li>Ausencia de estrategia de contenido en redes sociales activa y consistente</li>
+          <li>Packaging no diferenciado ni alineado al posicionamiento premium que merece la calidad del producto</li>
+          <li>Dependencia del canal de exportación verde sin capturar valor del producto terminado</li>
+          <li>Sin presupuesto de paid media estructurado para construcción de marca</li>
+          <li>Escasa presencia en puntos de venta urbanos Lima, Huancayo, ciudades clave</li>
+          <li>Sin storytelling ni comunicación emocional de la historia Narsa/Arévalo al consumidor</li>
+          <li>Website básico sin optimización SEO ni conversión digital</li>
+        </ul>
+      </div>
+      <div class="foda-cell a">
+        <div class="foda-label">Factor Externo Negativo</div>
+        <div class="foda-title">🛡️ Amenazas</div>
+        <ul class="foda-list">
+          <li>Alta competencia de marcas consolidadas: Altomayo (14.6% market share), Cafetal (12.4%), Nescafé (47.5% instantáneo)</li>
+          <li>Nuevas marcas emergentes de productores directos con fuerte presencia en redes sociales</li>
+          <li>Volatilidad climática: El Niño, broca, roya pueden afectar producción en cualquier temporada</li>
+          <li>Precios altos actuales pueden bajar por ciclos de sobreproducción global (Brasil, Vietnam)</li>
+          <li>Competidores internacionales con mayor músculo financiero para marketing digital</li>
+          <li>70% del café consumido en Perú aún es importado (soluble) — resistencia del hábito de consumo</li>
+          <li>Riesgo de imitación de certificaciones y sellos de calidad por competidores</li>
+          <li>Dificultad logística para distribución eficiente en Lima desde la Selva Central</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 36px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Radar Estratégico FODA — Puntuación por Dimensión</div>
+        <div class="chart-subtitle">Elaborado por Yosif Bados &amp; Germix Bados | Escala 1–10 por dimensión estratégica</div>
+        <div class="big-chart">
+          <canvas id="fodaRadar" height="320"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PESTEL -->
+<!-- ============================================================ -->
+<div id="sec-pestel" class="section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Entorno Macro — Mayo 2026</div>
+      <h2 class="section-title">Análisis PESTEL</h2>
+      <p class="section-desc">Evaluación actualizada del macroentorno que impacta directamente en el posicionamiento y crecimiento de Café Narsa en el mercado peruano e internacional.</p>
+    </div>
+    <div class="pestel-grid reveal">
+      <div class="pestel-card">
+        <div class="pestel-letter" style="background: #c0392b;">P</div>
+        <div class="pestel-title">Político</div>
+        <div class="pestel-content">
+          <div class="pestel-item">✅ MIDAGRI impulsa programas de apoyo cafetalero (Agroideas, Agromercado, INIA, Senasa)</div>
+          <div class="pestel-item">✅ Sierra y Selva Exportadora — subsidios y financiamiento para productores</div>
+          <div class="pestel-item">⚠️ Inestabilidad política peruana afecta percepción internacional</div>
+          <div class="pestel-item">✅ TLCs vigentes con EE.UU., Europa, Asia facilitan exportaciones</div>
+          <div class="pestel-item">⚠️ Elecciones 2026: riesgo de cambios en política agraria</div>
+        </div>
+      </div>
+      <div class="pestel-card">
+        <div class="pestel-letter" style="background: #27ae60;">E</div>
+        <div class="pestel-title">Económico</div>
+        <div class="pestel-content">
+          <div class="pestel-item">✅ Precios históricos: $438 USD/quintal mayo 2025 (máximo 50 años)</div>
+          <div class="pestel-item">✅ Exportaciones cafeteras superaron USD 1,100M en 2024</div>
+          <div class="pestel-item">✅ Crecimiento producción 8% en 2025 (4.2M sacos)</div>
+          <div class="pestel-item">⚠️ Inflación peruana presiona costos de insumos y logística</div>
+          <div class="pestel-item">⚠️ Ciclos bajos de precios son inevitables (sobreproducción Brasil)</div>
+          <div class="pestel-item">✅ Crecimiento clase media peruana amplía mercado premium interno</div>
+        </div>
+      </div>
+      <div class="pestel-card">
+        <div class="pestel-letter" style="background: #8e44ad;">S</div>
+        <div class="pestel-title">Social</div>
+        <div class="pestel-content">
+          <div class="pestel-item">✅ Boom del café de especialidad entre millennials y Gen Z urbanos</div>
+          <div class="pestel-item">✅ Orgullo peruano en productos gastronómicos (efecto Mistura, efecto Marca Perú)</div>
+          <div class="pestel-item">✅ Más de 60,000 personas en la cadena de valor cafetalera de la Selva Central</div>
+          <div class="pestel-item">⚠️ Consumo per cápita interno aún bajo (1.4 kg vs 5 kg en Costa Rica)</div>
+          <div class="pestel-item">✅ Tendencia a café de origen único y trazabilidad consciente</div>
+          <div class="pestel-item">✅ Cultura cafetalera como identidad regional en Chanchamayo-Junín</div>
+        </div>
+      </div>
+      <div class="pestel-card">
+        <div class="pestel-letter" style="background: #2980b9;">T</div>
+        <div class="pestel-title">Tecnológico</div>
+        <div class="pestel-content">
+          <div class="pestel-item">✅ E-commerce en crecimiento explosivo en Perú post-pandemia</div>
+          <div class="pestel-item">✅ Redes sociales como canal de venta y branding de bajo costo</div>
+          <div class="pestel-item">✅ Plataformas de marketplace: MercadoLibre, Rappi, Justo, PedidosYa</div>
+          <div class="pestel-item">✅ Tecnología de tostado y beneficio húmedo con mínimo consumo de agua</div>
+          <div class="pestel-item">⚠️ Narsa tiene web básica sin optimización SEO ni conversión digital</div>
+          <div class="pestel-item">✅ Apps de suscripción de café (modelo Nespresso) como tendencia adoptable</div>
+        </div>
+      </div>
+      <div class="pestel-card">
+        <div class="pestel-letter" style="background: #16a085;">E</div>
+        <div class="pestel-title">Ecológico</div>
+        <div class="pestel-content">
+          <div class="pestel-item">✅ Narsa opera bajo 7 principios de Ecoeficiencia — diferenciador clave</div>
+          <div class="pestel-item">✅ Regulación EUDR (EU Deforestation Regulation) favorece productores trazables</div>
+          <div class="pestel-item">✅ Perú: líder mundial en café orgánico (+85,000 has certificadas)</div>
+          <div class="pestel-item">⚠️ Cambio climático altera zonas aptas de cultivo y ciclos de cosecha</div>
+          <div class="pestel-item">✅ Beneficio húmedo ecológico con mínimo uso de agua (Lavado, Honey, Natural)</div>
+          <div class="pestel-item">⚠️ Riesgo de fenómenos El Niño que elevan temperatura y favorecen plagas</div>
+        </div>
+      </div>
+      <div class="pestel-card">
+        <div class="pestel-letter" style="background: #e67e22;">L</div>
+        <div class="pestel-title">Legal</div>
+        <div class="pestel-content">
+          <div class="pestel-item">✅ Marco legal peruano favorable para exportaciones agrícolas</div>
+          <div class="pestel-item">✅ Registro de marca Peru Forest y Econarsa Vida Responsable activos</div>
+          <div class="pestel-item">⚠️ Requerimientos de certificación orgánica (USDA, EU) para acceso a mercados premium</div>
+          <div class="pestel-item">✅ Régimen MYPE facilita formalización de productores asociados</div>
+          <div class="pestel-item">⚠️ Normativas de etiquetado nutricional (Ley 30021) aplican a productos terminados</div>
+          <div class="pestel-item">✅ Propiedad intelectual: marca Narsa registrada con trayectoria en comercio exterior</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Impacto PESTEL sobre Café Narsa (Escala de Impacto 1–10)</div>
+        <div class="chart-subtitle">Verde = Impacto positivo | Rojo = Riesgo/Amenaza | Análisis Mayo 2026</div>
+        <canvas id="pestelChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4P -->
+<!-- ============================================================ -->
+<div id="sec-4p" class="section section-alt" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Mix de Marketing</div>
+      <h2 class="section-title">Las 4P de Café Narsa</h2>
+      <p class="section-desc">Desarrollo estratégico del Marketing Mix completo. Cada P analiza el estado actual y define las acciones recomendadas para posicionar a Narsa como marca premium de café peruano.</p>
+    </div>
+    <div class="cuatrops reveal">
+      <div class="p-card" data-p="P">
+        <div class="p-icon">📦</div>
+        <div class="p-title">Producto</div>
+        <ul class="p-list">
+          <li><strong>Portafolio core:</strong> Microlotes especiales +90 SCA (Lavado, Honey, Natural). Grano verde para exportación. Tostado/molido B2B y B2C.</li>
+          <li><strong>Sub-marcas sugeridas:</strong> "Narsa Origen" (selección arábica estándar), "Narsa Reserva" (microlote +90 puntos), "Narsa Ecoeficiente" (etiqueta verde con certificaciones).</li>
+          <li><strong>Packaging premium:</strong> Bolsas de válvula degasificadora con diseño que evoca la Selva Central. Colores tierra, verde selva, dorado. Storytelling en el empaque con QR de trazabilidad.</li>
+          <li><strong>Formato SKUs:</strong> 250g (prueba/regalo), 500g (hogar), 1kg (cafeterías/HoReCa), granel (exportación).</li>
+          <li><strong>Innovación:</strong> Cápsulas compatibles Nespresso (futuro), Cold Brew concentrado, subscripción mensual.</li>
+          <li><strong>Certificaciones objetivo:</strong> UTZ/Rainforest Alliance, USDA Organic, Fairtrade para abrir mercados premium.</li>
+        </ul>
+      </div>
+      <div class="p-card" data-p="P">
+        <div class="p-icon">💰</div>
+        <div class="p-title">Precio</div>
+        <ul class="p-list">
+          <li><strong>Estrategia:</strong> Posicionamiento Premium con precio justificado por calidad SCA, origen, sostenibilidad y trazabilidad.</li>
+          <li><strong>Rango B2C:</strong> S/25–35 (250g), S/45–60 (500g), S/85–110 (1kg) — sobre el promedio del mercado.</li>
+          <li><strong>Rango HoReCa:</strong> S/60–80 por kilo para cafeterías con acuerdo de volumen mensual.</li>
+          <li><strong>Precio exportación:</strong> Aprovechar precio histórico $438/quintal para cerrar contratos futuros a largo plazo.</li>
+          <li><strong>Pack regalo:</strong> S/45–80 como propuesta para temporadas (Día del Padre, Navidad, San Valentín).</li>
+          <li><strong>Descuentos por volumen:</strong> Programa fidelidad para cafeterías con 3–5% descuento por permanencia 6+ meses.</li>
+        </ul>
+      </div>
+      <div class="p-card" data-p="P">
+        <div class="p-icon">🏪</div>
+        <div class="p-title">Plaza (Distribución)</div>
+        <ul class="p-list">
+          <li><strong>Canal digital (prioritario):</strong> Tienda online propia (WooCommerce/Shopify), MercadoLibre, Rappi/PedidosYa, WhatsApp Business.</li>
+          <li><strong>HoReCa (Horeca):</strong> Cafeterías de especialidad Lima, Huancayo, Satipo. Acuerdos directos con 30 cafeterías en fase 1.</li>
+          <li><strong>Retail moderno:</strong> Wong, Metro, Plaza Vea — línea estándar premium. Gourmet Market para línea Reserva.</li>
+          <li><strong>Punto de origen:</strong> Tienda propia en Chanchamayo (experiencial/turismo) + punto venta en Expocafé.</li>
+          <li><strong>Exportación directa:</strong> Mantener y ampliar contratos con importadores en EE.UU. (28%), Alemania (19%), Bélgica (11%).</li>
+          <li><strong>Modelo D2C:</strong> Suscripción mensual de café directo a domicilio — captación base de clientes fieles.</li>
+        </ul>
+      </div>
+      <div class="p-card" data-p="P">
+        <div class="p-icon">📢</div>
+        <div class="p-title">Promoción</div>
+        <ul class="p-list">
+          <li><strong>Brand storytelling:</strong> La historia de Julio Arévalo, 30 años, 3,000 familias — contenido humano y auténtico.</li>
+          <li><strong>Social media activo:</strong> Instagram (fotos origen, proceso), TikTok (behind-the-scenes, degustaciones), LinkedIn (B2B, exportación).</li>
+          <li><strong>Influencer marketing:</strong> Alianza con baristas peruanos reconocidos, foodbloggers y chefs nacionales.</li>
+          <li><strong>Relaciones públicas:</strong> Notas en Gastón Acurio media, El Comercio/Gestión sección agroindustria, Cafelab.pe.</li>
+          <li><strong>Eventos:</strong> Catas en Lima (mensual), participación activa en Expocafé, festivales gastronómicos.</li>
+          <li><strong>Paid Media:</strong> Meta Ads (conversión e-commerce + awareness), Google Ads (SEO + SEM), TikTok Ads.</li>
+          <li><strong>Programa embajadores:</strong> Red de 20 cafeterías de especialidad como prescriptores de marca Narsa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Distribución Presupuesto de Marketing Recomendado — 4P</div>
+        <div class="chart-subtitle">Año 1 del Plan Estratégico | Elaborado por Yosif Bados &amp; Germix Bados</div>
+        <div style="max-width: 450px; margin: 0 auto;">
+          <canvas id="presupuesto4p" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- AMOFHIT -->
+<!-- ============================================================ -->
+<div id="sec-amofhit" class="section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Análisis Interno Profundo</div>
+      <h2 class="section-title">Análisis AMOFHIT</h2>
+      <p class="section-desc">Evaluación de las 7 áreas funcionales internas de Café Narsa: Administración, Marketing, Operaciones, Finanzas, Recursos Humanos, Informática y Tecnología.</p>
+    </div>
+    <div class="amofhit-grid reveal">
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">A</div>
+          <div>
+            <div class="amofhit-name">Administración y Gerencia</div>
+            <div class="amofhit-full">Administration & Management</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Liderazgo</span><div class="rating-track"><div class="rating-fill" style="width:90%; background: #27ae60;"></div></div><span class="rating-num">9</span></div>
+        <div class="rating-bar"><span class="rating-label">Estructura org.</span><div class="rating-track"><div class="rating-fill" style="width:70%; background: #f39c12;"></div></div><span class="rating-num">7</span></div>
+        <div class="rating-bar"><span class="rating-label">Gov. corporativo</span><div class="rating-track"><div class="rating-fill" style="width:65%; background: #f39c12;"></div></div><span class="rating-num">6.5</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">Julio Arévalo: referente del sector con 30+ años. Liderazgo reconocido (presidente CLUSCAFÉ). Requiere profesi​onalizar estructura gerencial media y sistemas de planificación estratégica formal.</p>
+      </div>
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">M</div>
+          <div>
+            <div class="amofhit-name">Marketing y Ventas</div>
+            <div class="amofhit-full">Marketing & Sales</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Presencia digital</span><div class="rating-track"><div class="rating-fill" style="width:30%; background: #c0392b;"></div></div><span class="rating-num">3</span></div>
+        <div class="rating-bar"><span class="rating-label">Canal B2C</span><div class="rating-track"><div class="rating-fill" style="width:25%; background: #c0392b;"></div></div><span class="rating-num">2.5</span></div>
+        <div class="rating-bar"><span class="rating-label">Canal exportación</span><div class="rating-track"><div class="rating-fill" style="width:80%; background: #27ae60;"></div></div><span class="rating-num">8</span></div>
+        <div class="rating-bar"><span class="rating-label">Branding</span><div class="rating-track"><div class="rating-fill" style="width:35%; background: #c0392b;"></div></div><span class="rating-num">3.5</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">Principal brecha estratégica. Fuerte en exportación B2B pero prácticamente inexistente en marca consumidor final. Sin estrategia de contenido activa. Website básico. Es la palanca de mayor impacto a desarrollar.</p>
+      </div>
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">O</div>
+          <div>
+            <div class="amofhit-name">Operaciones y Logística</div>
+            <div class="amofhit-full">Operations & Logistics</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Calidad proceso</span><div class="rating-track"><div class="rating-fill" style="width:88%; background: #27ae60;"></div></div><span class="rating-num">8.8</span></div>
+        <div class="rating-bar"><span class="rating-label">Capacidad prod.</span><div class="rating-track"><div class="rating-fill" style="width:75%; background: #27ae60;"></div></div><span class="rating-num">7.5</span></div>
+        <div class="rating-bar"><span class="rating-label">Logística Lima</span><div class="rating-track"><div class="rating-fill" style="width:45%; background: #f39c12;"></div></div><span class="rating-num">4.5</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">Excelente sistema de beneficio húmedo ecológico. Alta estandarización en microlotes. Punto débil: logística de distribución hacia Lima y mercado urbano nacional. Necesita alianza con operador logístico dedicado.</p>
+      </div>
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">F</div>
+          <div>
+            <div class="amofhit-name">Finanzas y Contabilidad</div>
+            <div class="amofhit-full">Finance & Accounting</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Solidez financiera</span><div class="rating-track"><div class="rating-fill" style="width:65%; background: #f39c12;"></div></div><span class="rating-num">6.5</span></div>
+        <div class="rating-bar"><span class="rating-label">Acceso crédito</span><div class="rating-track"><div class="rating-fill" style="width:60%; background: #f39c12;"></div></div><span class="rating-num">6</span></div>
+        <div class="rating-bar"><span class="rating-label">Inversión mkt</span><div class="rating-track"><div class="rating-fill" style="width:20%; background: #c0392b;"></div></div><span class="rating-num">2</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">Precios históricos actuales generan flujo favorable. Sin embargo, inversión en marketing y desarrollo de marca es mínima. Oportunidad: destinar 8–12% de utilidades a construcción de marca. Explorar fondos concursables PRODUCE/Agroideas.</p>
+      </div>
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">H</div>
+          <div>
+            <div class="amofhit-name">Recursos Humanos</div>
+            <div class="amofhit-full">Human Resources</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Talento agrícola</span><div class="rating-track"><div class="rating-fill" style="width:85%; background: #27ae60;"></div></div><span class="rating-num">8.5</span></div>
+        <div class="rating-bar"><span class="rating-label">Talento marketing</span><div class="rating-track"><div class="rating-fill" style="width:20%; background: #c0392b;"></div></div><span class="rating-num">2</span></div>
+        <div class="rating-bar"><span class="rating-label">Capacitación</span><div class="rating-track"><div class="rating-fill" style="width:70%; background: #f39c12;"></div></div><span class="rating-num">7</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">Excelente capital humano agrícola y técnico. Crítico: contratar o tercerizar Community Manager, Diseñador Gráfico y especialista en E-commerce. El PCI NARSA demuestra capacidad de formación continua.</p>
+      </div>
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">I</div>
+          <div>
+            <div class="amofhit-name">Informática y Comunicaciones</div>
+            <div class="amofhit-full">IT & Communications</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Presencia web</span><div class="rating-track"><div class="rating-fill" style="width:35%; background: #c0392b;"></div></div><span class="rating-num">3.5</span></div>
+        <div class="rating-bar"><span class="rating-label">RRSS activas</span><div class="rating-track"><div class="rating-fill" style="width:25%; background: #c0392b;"></div></div><span class="rating-num">2.5</span></div>
+        <div class="rating-bar"><span class="rating-label">Sistemas internos</span><div class="rating-track"><div class="rating-fill" style="width:55%; background: #f39c12;"></div></div><span class="rating-num">5.5</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">Web narsa.com.pe básica. Sin tienda online. Sin pixel Meta activo. Sin CRM de clientes. Sin sistema de automatización de marketing. Prioridad absoluta: migrar a web profesional con e-commerce y analytics completo.</p>
+      </div>
+      <div class="amofhit-card">
+        <div class="amofhit-header">
+          <div class="amofhit-letter">T</div>
+          <div>
+            <div class="amofhit-name">Tecnología e I+D</div>
+            <div class="amofhit-full">Technology & R&D</div>
+          </div>
+        </div>
+        <div class="rating-bar"><span class="rating-label">Innovación prod.</span><div class="rating-track"><div class="rating-fill" style="width:80%; background: #27ae60;"></div></div><span class="rating-num">8</span></div>
+        <div class="rating-bar"><span class="rating-label">Tecn. tostado</span><div class="rating-track"><div class="rating-fill" style="width:72%; background: #f39c12;"></div></div><span class="rating-num">7.2</span></div>
+        <div class="rating-bar"><span class="rating-label">I+D en mkt</span><div class="rating-track"><div class="rating-fill" style="width:15%; background: #c0392b;"></div></div><span class="rating-num">1.5</span></div>
+        <p style="font-size:0.83rem; color: var(--texto-secundario); margin-top:12px; line-height:1.6;">PCI NARSA y los 7 principios de Ecoeficiencia son innovación técnica real. Beneficio húmedo ecológico innovador. I+D en marketing y producto terminado es prácticamente nulo. Oportunidad: laboratorio de sabor + QR de trazabilidad.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Perfil AMOFHIT — Puntuación Global Café Narsa</div>
+        <div class="chart-subtitle">Rojo = Urgente desarrollar | Amarillo = Fortalecer | Verde = Mantener y capitalizar</div>
+        <canvas id="amofhitChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BRANDING -->
+<!-- ============================================================ -->
+<div id="sec-branding" class="section section-alt" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Identidad &amp; Posicionamiento</div>
+      <h2 class="section-title">Branding &amp; Arquitectura de Marca</h2>
+      <p class="section-desc">Desarrollo integral de la identidad de marca Narsa para posicionarse como el café peruano premium con alma de la Selva Central.</p>
+    </div>
+
+    <div class="brand-section reveal">
+      <div class="brand-title">🎨 ADN de Marca — Café Narsa</div>
+      <div class="brand-grid">
+        <div class="brand-item">
+          <div class="brand-item-title">Propósito de Marca</div>
+          <div class="brand-item-body">Conectar al mundo con la riqueza extraordinaria del café de la Selva Central peruana, honrando a las 3,000 familias que lo hacen posible con ecoeficiencia y pasión.</div>
+        </div>
+        <div class="brand-item">
+          <div class="brand-item-title">Promesa de Marca</div>
+          <div class="brand-item-body">"Cada taza de Narsa es la historia viva de la Selva Central: pureza, altitud y décadas de compromiso con la excelencia cafetalera."</div>
+        </div>
+        <div class="brand-item">
+          <div class="brand-item-title">Personalidad de Marca</div>
+          <div class="brand-item-body">Auténtica · Experta · Sostenible · Orgullosa de su origen · Cálida y cercana · Confiable · Premium sin pretensión.</div>
+        </div>
+        <div class="brand-item">
+          <div class="brand-item-title">Tono de Voz</div>
+          <div class="brand-item-body">Apasionado pero fundamentado. Didáctico sin ser aburrido. Orgulloso sin ser arrogante. En español peruano cercano. Técnico con los expertos, emocional con el consumidor final.</div>
+        </div>
+        <div class="brand-item">
+          <div class="brand-item-title">Arquetipo de Marca</div>
+          <div class="brand-item-body">El Sabio + El Explorador: marca que conoce profundamente su producto, invita a descubrir el origen y educa al consumidor sobre lo extraordinario del café peruano.</div>
+        </div>
+        <div class="brand-item">
+          <div class="brand-item-title">Tagline Propuesto</div>
+          <div class="brand-item-body"><em>"Narsa — Del corazón de la Selva a tu taza"</em> o <em>"Narsa — Café con alma de altura"</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid reveal">
+      <div class="card" style="border-left-color: #c8922a;">
+        <div class="card-icon">🎨</div>
+        <div class="card-title">Identidad Visual</div>
+        <div class="card-body">
+          <strong>Paleta:</strong> Verde selva (#2d5016), café oscuro (#2d1507), dorado miel (#c8922a), crema (#f5e6c8).<br><br>
+          <strong>Tipografía:</strong> Serif elegante para el nombre (Playfair/Cormorant), sans-serif funcional para cuerpo de texto.<br><br>
+          <strong>Símbolo:</strong> Grano de café estilizado con hojas de selva o montaña estilizada + planta de café. Evoca origen, altitud y naturaleza.
+        </div>
+      </div>
+      <div class="card" style="border-left-color: #2d5016;">
+        <div class="card-icon">📦</div>
+        <div class="card-title">Packaging Premium</div>
+        <div class="card-body">
+          <strong>Material:</strong> Bolsa kraft con válvula degasificadora + laminado metálico.<br><br>
+          <strong>Diseño:</strong> Ilustración botánica de la Selva Central. Fondo oscuro (negro/verde) con tipografía dorada.<br><br>
+          <strong>Info obligatoria:</strong> Origen exacto, altitud, varietal, proceso, perfil sensorial, puntuación SCA, QR de trazabilidad a cosecha específica.
+        </div>
+      </div>
+      <div class="card" style="border-left-color: #0d3d6e;">
+        <div class="card-icon">🏷️</div>
+        <div class="card-title">Arquitectura de Sub-marcas</div>
+        <div class="card-body">
+          <strong>Narsa Origen:</strong> Línea accesible/introductoria. Tostado medio, blend selva central. S/25-35.<br><br>
+          <strong>Narsa Reserva:</strong> Microlotes +88 SCA. Honey/Natural. Ediciones limitadas por cosecha. S/50-80.<br><br>
+          <strong>Narsa Ecoeficiencia:</strong> Línea con certificación orgánica y sello social. Para mercado europeo y consumidor consciente. S/40-60.
+        </div>
+      </div>
+      <div class="card" style="border-left-color: #8e44ad;">
+        <div class="card-icon">🤝</div>
+        <div class="card-title">Co-branding Estratégico</div>
+        <div class="card-body">
+          Alianzas con:<br>
+          • <strong>Restaurantes peruanos top</strong> (Maido, Central, La Mar) — café de origen exclusivo Narsa<br>
+          • <strong>Hoteles boutique Chanchamayo</strong> — experiencia in situ<br>
+          • <strong>Marcas de snacks gourmet</strong> (chocolate, granola) — cross-branding<br>
+          • <strong>Aerolíneas peruanas</strong> — café de a bordo con storytelling de origen
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CONTENIDO SOCIAL -->
+<!-- ============================================================ -->
+<div id="sec-contenido" class="section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Estrategia Digital de Contenido</div>
+      <h2 class="section-title">Análisis de Contenido &amp; Redes Sociales</h2>
+      <p class="section-desc">Diagnóstico del estado actual de Narsa en plataformas digitales + estrategia de contenido recomendada por canal. Comparativo con competencia cafetalera peruana.</p>
+    </div>
+
+    <div class="tab-group">
+      <button class="tab-btn active" onclick="switchTab('tab-estado', this)">Estado Actual Narsa</button>
+      <button class="tab-btn" onclick="switchTab('tab-estrategia-contenido', this)">Estrategia Recomendada</button>
+      <button class="tab-btn" onclick="switchTab('tab-comp-contenido', this)">Comparativo Competencia</button>
+    </div>
+
+    <div id="tab-estado" class="tab-content active">
+      <div class="social-grid reveal">
+        <div class="social-card ig">
+          <div class="social-header">
+            <div class="social-icon ig">📷</div>
+            <div>
+              <div class="social-name">Instagram</div>
+              <div class="social-handle">@narsacafe (estimado)</div>
+            </div>
+          </div>
+          <div class="social-stat"><span>Seguidores estimados</span><span class="val">⚠️ Bajo / Sin datos</span></div>
+          <div class="social-stat"><span>Frecuencia posts</span><span class="val">Irregular / Baja</span></div>
+          <div class="social-stat"><span>Engagement rate</span><span class="val">Sin optimizar</span></div>
+          <div class="social-stat"><span>Stories/Reels</span><span class="val">Escasos</span></div>
+          <div class="social-content-type">
+            <strong style="font-size:12px; color: var(--texto-secundario);">Contenido actual:</strong><br>
+            <span class="content-tag">Producto básico</span>
+            <span class="content-tag">Sin storytelling</span>
+            <span class="content-tag">Sin reels</span>
+          </div>
+        </div>
+        <div class="social-card fb">
+          <div class="social-header">
+            <div class="social-icon fb">f</div>
+            <div>
+              <div class="social-name">Facebook</div>
+              <div class="social-handle">Narsa Café Perú</div>
+            </div>
+          </div>
+          <div class="social-stat"><span>Seguidores estimados</span><span class="val">⚠️ Presencia básica</span></div>
+          <div class="social-stat"><span>Frecuencia posts</span><span class="val">Esporádica</span></div>
+          <div class="social-stat"><span>Alcance orgánico</span><span class="val">Mínimo</span></div>
+          <div class="social-stat"><span>Anuncios pagados</span><span class="val">Sin campaña activa</span></div>
+          <div class="social-content-type">
+            <strong style="font-size:12px; color: var(--texto-secundario);">Contenido actual:</strong><br>
+            <span class="content-tag">Noticias sector</span>
+            <span class="content-tag">Sin CTA claro</span>
+          </div>
+        </div>
+        <div class="social-card tt">
+          <div class="social-header">
+            <div class="social-icon tt">♪</div>
+            <div>
+              <div class="social-name">TikTok</div>
+              <div class="social-handle">No detectado activo</div>
+            </div>
+          </div>
+          <div class="social-stat"><span>Presencia</span><span class="val">❌ Sin cuenta activa</span></div>
+          <div class="social-stat"><span>Oportunidad</span><span class="val">🚀 Muy alta</span></div>
+          <div class="social-stat"><span>Competidores activos</span><span class="val">Café 770, Chanchamayo HC</span></div>
+          <div class="social-stat"><span>Tendencia café TikTok</span><span class="val">+340% visitas 2024</span></div>
+          <div class="social-content-type">
+            <span class="content-tag" style="background:#ffe;color:#000">URGENTE ACTIVAR</span>
+          </div>
+        </div>
+        <div class="social-card li">
+          <div class="social-header">
+            <div class="social-icon li">in</div>
+            <div>
+              <div class="social-name">LinkedIn</div>
+              <div class="social-handle">NARSA / Julio Arévalo</div>
+            </div>
+          </div>
+          <div class="social-stat"><span>Presencia corporativa</span><span class="val">⚠️ Básica</span></div>
+          <div class="social-stat"><span>Audiencia B2B</span><span class="val">Compradores, importadores</span></div>
+          <div class="social-stat"><span>Publicaciones</span><span class="val">Escasas / Irregulares</span></div>
+          <div class="social-stat"><span>Potencial</span><span class="val">🎯 Alto para exportación</span></div>
+          <div class="social-content-type">
+            <span class="content-tag">Sostenibilidad</span>
+            <span class="content-tag">Exportación</span>
+            <span class="content-tag">Awards</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-estrategia-contenido" class="tab-content">
+      <div class="social-grid reveal">
+        <div class="social-card ig">
+          <div class="social-header">
+            <div class="social-icon ig">📷</div>
+            <div><div class="social-name">Instagram — Estrategia</div></div>
+          </div>
+          <strong style="font-size:12px;">Meta: 10K seguidores en 6 meses</strong>
+          <div style="margin-top:10px; font-size:13px; line-height:1.7; color: var(--texto-secundario);">
+            <strong>Pilares de contenido:</strong><br>
+            🌿 <em>Origen</em> — Fotos del campo, cosecha, productores<br>
+            ☕ <em>Proceso</em> — Beneficio húmedo, tostado, catación<br>
+            🏆 <em>Calidad</em> — SCA scores, premios, degustaciones<br>
+            🌍 <em>Impacto</em> — Familias, sostenibilidad, Ecoeficiencia<br>
+            💡 <em>Educación</em> — Cómo preparar, diferencias varietales<br><br>
+            <strong>Formatos:</strong> Reels 80% / Carruseles 15% / Stories 5%<br>
+            <strong>Frecuencia:</strong> 5–7 posts/semana + 3 stories/día
+          </div>
+        </div>
+        <div class="social-card tt">
+          <div class="social-header">
+            <div class="social-icon tt">♪</div>
+            <div><div class="social-name">TikTok — Estrategia</div></div>
+          </div>
+          <strong style="font-size:12px;">Meta: Viral con #CaféNarsa en 3 meses</strong>
+          <div style="margin-top:10px; font-size:13px; line-height:1.7; color: var(--texto-secundario);">
+            <strong>Contenido ganador:</strong><br>
+            🎬 <em>Behind the scenes</em> — Harvesting, wash stations<br>
+            🧪 <em>Cata en vivo</em> — "¿Puedes identificar las notas?"<br>
+            🌄 <em>Chanchamayo en drone</em> — Paisajes épicos<br>
+            👨‍🌾 <em>Historias de productores</em> — Narrativa humana<br>
+            📊 <em>Facts sorpresivos</em> — "¿Sabías que el 70% del café en Perú es importado?"<br><br>
+            <strong>Hashtags:</strong> #CaféPeruano #CaféNarsa #SelvaCentral #CaféEspecialidad<br>
+            <strong>Frecuencia:</strong> 1–2 videos/día
+          </div>
+        </div>
+        <div class="social-card li">
+          <div class="social-header">
+            <div class="social-icon li">in</div>
+            <div><div class="social-name">LinkedIn — Estrategia</div></div>
+          </div>
+          <strong style="font-size:12px;">Meta: Posicionar Narsa en mercado exportador</strong>
+          <div style="margin-top:10px; font-size:13px; line-height:1.7; color: var(--texto-secundario);">
+            <strong>Contenido B2B:</strong><br>
+            📈 <em>Reportes de mercado</em> — Precios, tendencias, producción<br>
+            🏅 <em>Certificaciones y logros</em> — Awards, SCA scores, CLUSCAFÉ<br>
+            🌿 <em>Ecoeficiencia</em> — Programas sostenibles, impacto social<br>
+            🤝 <em>Partnerships</em> — Ferias internacionales, nuevos mercados<br>
+            👤 <em>Thought Leadership</em> — Artículos de Julio Arévalo<br><br>
+            <strong>Frecuencia:</strong> 3 posts/semana<br>
+            <strong>Target:</strong> Importadores EE.UU., Alemania, Bélgica
+          </div>
+        </div>
+        <div class="social-card fb">
+          <div class="social-header">
+            <div class="social-icon fb">f</div>
+            <div><div class="social-name">Facebook — Estrategia</div></div>
+          </div>
+          <strong style="font-size:12px;">Meta: Comunidad cafetalera + conversión</strong>
+          <div style="margin-top:10px; font-size:13px; line-height:1.7; color: var(--texto-secundario);">
+            <strong>Estrategia:</strong><br>
+            👥 <em>Comunidad activa</em> — "Amantes del Café Peruano"<br>
+            🛍️ <em>Facebook Shop</em> — Catálogo de productos con precios<br>
+            📣 <em>Eventos</em> — Catas virtuales, lanzamientos, Expocafé<br>
+            💬 <em>Reviews</em> — Incentivar testimonios de cafeterías socias<br>
+            🎯 <em>Retargeting</em> — Pixel instalado para campañas Meta Ads<br><br>
+            <strong>Frecuencia:</strong> 4 posts/semana<br>
+            <strong>Presupuesto Ads:</strong> S/800–1,500/mes inicial
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-comp-contenido" class="tab-content">
+      <div class="reveal">
+        <div class="chart-wrap">
+          <div class="chart-title">Comparativo de Presencia Digital — Marcas de Café Selva Central y Nacional</div>
+          <div class="chart-subtitle">Estimación basada en datos públicos disponibles | Elaborado por Yosif Bados &amp; Germix Bados — Mayo 2026</div>
+          <canvas id="socialCompChart" height="220"></canvas>
+        </div>
+        <div style="margin-top: 20px; font-size: 13px; color: var(--texto-secundario); background: var(--blanco); padding: 20px; border-radius: 8px; border-left: 4px solid var(--cafe-dorado);">
+          <strong style="color: var(--cafe-oscuro);">📌 Análisis Comparativo de Contenido:</strong><br><br>
+          <strong>Chanchamayo Highland Coffee:</strong> Fuerte en Instagram con contenido visual de alta calidad. Usa reels de preparación y origen. Engagement consistente. Participa en Expocafé y tiene reconocimiento Lima.<br><br>
+          <strong>Café 770 (Chanchamayo):</strong> Presencia en redes sociales con identidad visual clara. Foco en el café como experiencia. Activo en TikTok con videos cortos de proceso.<br><br>
+          <strong>Altomayo:</strong> Presupuesto masivo en Meta Ads y TV. 500K+ seguidores Instagram. Campaña emocional "café de verdad". Sin embargo, lejos del nicho especialidad que ocupa Narsa.<br><br>
+          <strong>Narsa (diagnóstico):</strong> Prácticamente ausente en el ecosistema digital consumer. Todo el potencial de calidad SCA y 30 años de experiencia no está comunicado. <em>Esta es la mayor oportunidad de crecimiento.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAID MEDIA -->
+<!-- ============================================================ -->
+<div id="sec-paidmedia" class="section section-alt" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Estrategia de Medios Pagados</div>
+      <h2 class="section-title">Paid Media — Plan Completo</h2>
+      <p class="section-desc">Estructura de inversión en medios pagados para construir awareness, generar leads B2B y conversión B2C para Café Narsa. Incluye Meta Ads, Google Ads, TikTok Ads y activaciones offline.</p>
+    </div>
+
+    <div class="paid-cols reveal">
+      <div class="paid-block">
+        <div class="paid-block-title">📘 Meta Ads (Facebook + Instagram)</div>
+        <table class="budget-table">
+          <tr><th>Objetivo</th><th>Tipo</th><th>Presupuesto/mes</th></tr>
+          <tr><td>Awareness marca Narsa</td><td>CPM / Reach</td><td>S/800</td></tr>
+          <tr><td>Tráfico web / tienda</td><td>CPC / Traffic</td><td>S/600</td></tr>
+          <tr><td>Conversión e-commerce</td><td>ROAS objective</td><td>S/1,200</td></tr>
+          <tr><td>Captación leads B2B</td><td>Lead Gen</td><td>S/400</td></tr>
+          <tr><td><strong>TOTAL META</strong></td><td></td><td><strong>S/3,000</strong></td></tr>
+        </table>
+        <div style="margin-top:14px; font-size:12px; color: var(--texto-secundario);">
+          <strong>Audiencias clave:</strong> 25–45 años, Lima/ciudades principales, intereses: café especial, gastronomía, viajes, sostenibilidad, cocina gourmet. Lookalike de compradores actuales.
+        </div>
+      </div>
+      <div class="paid-block">
+        <div class="paid-block-title">🔍 Google Ads</div>
+        <table class="budget-table">
+          <tr><th>Campaña</th><th>Tipo</th><th>Presupuesto/mes</th></tr>
+          <tr><td>Búsqueda "café peruano"</td><td>Search</td><td>S/500</td></tr>
+          <tr><td>Búsqueda "café especial"</td><td>Search</td><td>S/400</td></tr>
+          <tr><td>Display awareness</td><td>GDN</td><td>S/300</td></tr>
+          <tr><td>YouTube pre-roll</td><td>Video</td><td>S/400</td></tr>
+          <tr><td><strong>TOTAL GOOGLE</strong></td><td></td><td><strong>S/1,600</strong></td></tr>
+        </table>
+        <div style="margin-top:14px; font-size:12px; color: var(--texto-secundario);">
+          <strong>Keywords target:</strong> "café chanchamayo", "café especial peru", "narsa cafe", "cafe organico peruano", "microlotes cafe peru". SEO paralelo para tráfico orgánico.
+        </div>
+      </div>
+      <div class="paid-block">
+        <div class="paid-block-title">♪ TikTok Ads</div>
+        <table class="budget-table">
+          <tr><th>Formato</th><th>Objetivo</th><th>Presupuesto/mes</th></tr>
+          <tr><td>In-Feed Ads</td><td>Awareness</td><td>S/600</td></tr>
+          <tr><td>Branded Hashtag</td><td>Viralización</td><td>S/800 (trimestral)</td></tr>
+          <tr><td>Spark Ads (UGC)</td><td>Amplificación</td><td>S/300</td></tr>
+          <tr><td><strong>TOTAL TIKTOK</strong></td><td></td><td><strong>S/900</strong></td></tr>
+        </table>
+        <div style="margin-top:14px; font-size:12px; color: var(--texto-secundario);">
+          <strong>Estrategia:</strong> Amplificar videos orgánicos de mayor engagement. Campaña #NarsaCafé para UGC. Colaboración con creadores de contenido foodie.
+        </div>
+      </div>
+      <div class="paid-block">
+        <div class="paid-block-title">🤝 Influencer &amp; PR Pagado</div>
+        <table class="budget-table">
+          <tr><th>Acción</th><th>Alcance est.</th><th>Inversión</th></tr>
+          <tr><td>Micro-influencers (5)</td><td>50K–200K seg.</td><td>S/1,500</td></tr>
+          <tr><td>Baristas reconocidos (3)</td><td>20K–80K seg.</td><td>S/800</td></tr>
+          <tr><td>PR digital (notas)</td><td>Medios especializados</td><td>S/500</td></tr>
+          <tr><td><strong>TOTAL INFLUENCER</strong></td><td></td><td><strong>S/2,800</strong></td></tr>
+        </table>
+        <div style="margin-top:14px; font-size:12px; color: var(--texto-secundario);">
+          <strong>Perfil influencer ideal:</strong> Baristas peruanos certificados, foodbloggers gastronómicos Lima, viajeros/turismo selva central, lifestyle healthy.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Distribución Presupuesto Paid Media — Año 1 (S/)</div>
+        <div class="chart-subtitle">Total recomendado año 1: S/99,600 | Inversión mensual promedio: S/8,300</div>
+        <div class="chart-grid-2">
+          <canvas id="paidMediaPie" height="250"></canvas>
+          <div style="padding: 20px 0;">
+            <div style="font-size:13px; line-height:2; color: var(--texto-secundario);">
+              <p>🎯 <strong>Meta Ads:</strong> S/36,000/año (36%) — Canal principal de conversión</p>
+              <p>🔍 <strong>Google Ads:</strong> S/19,200/año (19%) — Captura de demanda activa</p>
+              <p>♪ <strong>TikTok Ads:</strong> S/10,800/año (11%) — Construcción de awareness</p>
+              <p>🤝 <strong>Influencers:</strong> S/33,600/año (34%) — Credibilidad y alcance</p>
+              <br>
+              <p style="font-size:12px; background: #fff8e8; padding: 10px; border-radius: 6px; border-left: 3px solid var(--cafe-dorado);">
+                <strong>KPIs esperados Año 1:</strong><br>
+                ROAS Meta: 3.5–5x | CPL B2B: &lt;S/25 | CPC: &lt;S/0.80 | Reach acumulado: 500K+ personas
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GROWTH HACKING -->
+<!-- ============================================================ -->
+<div id="sec-growth" class="section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Crecimiento Acelerado</div>
+      <h2 class="section-title">Growth Hacking — Café Narsa</h2>
+      <p class="section-desc">Tácticas no convencionales de crecimiento, aprovechando los activos únicos de Narsa: calidad excepcional, historia auténtica y posición de liderazgo en Selva Central.</p>
+    </div>
+    <div class="growth-grid reveal">
+      <div class="growth-card" data-emoji="📦">
+        <div class="growth-num">HACK #01</div>
+        <div class="growth-title">El Unboxing de la Cosecha</div>
+        <div class="growth-body">Lanzar "Caja de la Cosecha Narsa" — envío mensual de microlote con carta del productor, ficha sensorial y QR de origen. 50 cajas como beta. UGC masivo. Modelo de suscripción escalable desde S/45/mes.</div>
+      </div>
+      <div class="growth-card" data-emoji="🎯">
+        <div class="growth-num">HACK #02</div>
+        <div class="growth-title">Embajadores de Cafetería</div>
+        <div class="growth-body">Programa "Narsa Partner Café": ofrecer 2kg gratis a las 30 mejores cafeterías de Lima/Huancayo a cambio de 1 reseña en RRSS + showcase en menú. Costo: S/2,000, retorno: 30 cafeterías x reach de 1K–50K cada una.</div>
+      </div>
+      <div class="growth-card" data-emoji="🏆">
+        <div class="growth-num">HACK #03</div>
+        <div class="growth-title">Concurso #TazaDeOrigen</div>
+        <div class="growth-body">Concurso TikTok/Instagram: "Prepara tu mejor taza con Narsa y cuéntanos la historia que te inspira". Premio: viaje a la finca en Chanchamayo. Viralización garantizada con hashtag propio + jurado de baristas reconocidos.</div>
+      </div>
+      <div class="growth-card" data-emoji="🌐">
+        <div class="growth-num">HACK #04</div>
+        <div class="growth-title">SEO de Origen</div>
+        <div class="growth-body">Crear blog de contenido en narsa.com.pe: "Guía completa del café Chanchamayo", "Qué es un café +90 SCA", "Visita a la Selva Central". Target: turistas, amantes del café, exportadores. Posicionamiento orgánico 6–12 meses.</div>
+      </div>
+      <div class="growth-card" data-emoji="📍">
+        <div class="growth-num">HACK #05</div>
+        <div class="growth-title">Pop-Up Experience Lima</div>
+        <div class="growth-body">Pop-up mensual en distritos premium Lima (Miraflores, San Isidro, Barranco): cata gratuita + venta directa + QR para tienda online. Costo mínimo, impacto de marca altísimo. Alianza con espacios co-working o restaurantes.</div>
+      </div>
+      <div class="growth-card" data-emoji="🎙️">
+        <div class="growth-num">HACK #06</div>
+        <div class="growth-title">Podcast del Café Peruano</div>
+        <div class="growth-body">Lanzar "El Podcast de la Selva" — Julio Arévalo entrevista a productores, baristas, compradores internacionales. Posicionamiento de thought leadership. Distribución: Spotify, YouTube, Apple Podcasts. 0 costo extra si ya hay contenido.</div>
+      </div>
+      <div class="growth-card" data-emoji="🤖">
+        <div class="growth-num">HACK #07</div>
+        <div class="growth-title">WhatsApp B2B Automat.</div>
+        <div class="growth-body">CRM en WhatsApp Business API: flujos automáticos para cafeterías (catálogo, precios, pedidos, seguimiento). Reducción del 60% en tiempo de atención comercial. Integración con sistema de pedidos. Bajo costo, alto retorno.</div>
+      </div>
+      <div class="growth-card" data-emoji="🌍">
+        <div class="growth-num">HACK #08</div>
+        <div class="growth-title">Direct to Exportation Digital</div>
+        <div class="growth-body">Crear landing page en inglés/alemán para importadores con catálogo de microlotes, pricing CIF, certificaciones y formulario de pedido. SEO en inglés: "Peruvian specialty coffee direct from producer". Eliminar intermediarios.</div>
+      </div>
+    </div>
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Potencial de Impacto vs Inversión por Hack</div>
+        <div class="chart-subtitle">Bubble size = Facilidad de implementación | Eje Y = Impacto estimado | Eje X = Costo mensual (S/)</div>
+        <canvas id="growthBubble" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COMPETENCIA -->
+<!-- ============================================================ -->
+<div id="sec-competencia" class="section section-alt" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Landscape Competitivo</div>
+      <h2 class="section-title">Análisis de Competencia</h2>
+      <p class="section-desc">Mapeo completo del entorno competitivo: competencia directa (Selva Central), competencia indirecta (marcas nacionales de especialidad) y competencia general (mercado masivo). Datos actualizados a Mayo 2026.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Filtrar por:</span>
+      <button class="filter-btn active" onclick="filterComp('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterComp('directa', this)">Competencia Directa</button>
+      <button class="filter-btn" onclick="filterComp('indirecta', this)">Competencia Indirecta</button>
+      <button class="filter-btn" onclick="filterComp('general', this)">Competencia General</button>
+    </div>
+
+    <div class="reveal">
+      <table class="comp-table" id="compTable">
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Tipo</th>
+            <th>Origen</th>
+            <th>Posicionamiento</th>
+            <th>Fortalezas Digitales</th>
+            <th>Precio Promedio</th>
+            <th>Amenaza para Narsa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight" data-type="all">
+            <td><strong>☕ Café Narsa</strong><br><span style="font-size:11px;">Referencia base</span></td>
+            <td><span class="badge badge-narsa">NARSA</span></td>
+            <td>Chanchamayo, Junín</td>
+            <td>Café especial, ecoeficiente, +90 SCA, exportación y HoReCa</td>
+            <td>Web básica, RRSS no optimizadas</td>
+            <td>S/45–100 (1kg)</td>
+            <td>—</td>
+          </tr>
+          <tr data-type="directa">
+            <td><strong>Chanchamayo Highland Coffee</strong></td>
+            <td><span class="badge badge-direct">Directa</span></td>
+            <td>Chanchamayo, Junín</td>
+            <td>Café de especialidad, turismo, experiencia de origen</td>
+            <td>Instagram activo, contenido visual fuerte, participación Expocafé</td>
+            <td>S/50–120 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:75%"></div></div>
+              <span style="font-size:11px;">Alta — mismo territorio</span>
+            </td>
+          </tr>
+          <tr data-type="directa">
+            <td><strong>Café 770</strong></td>
+            <td><span class="badge badge-direct">Directa</span></td>
+            <td>Chanchamayo, Junín</td>
+            <td>Especialidad, origen único, microlotes, cafeterías Lima</td>
+            <td>Identidad visual clara, TikTok activo, redes consistentes</td>
+            <td>S/55–130 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:70%"></div></div>
+              <span style="font-size:11px;">Alta — competidor moderno</span>
+            </td>
+          </tr>
+          <tr data-type="directa">
+            <td><strong>Santa Estela</strong></td>
+            <td><span class="badge badge-direct">Directa</span></td>
+            <td>Villa Rica, Pasco</td>
+            <td>Café orgánico, producción familiar, mercado gourmet</td>
+            <td>Presencia en Expocafé, redes moderadas</td>
+            <td>S/40–90 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:55%"></div></div>
+              <span style="font-size:11px;">Media — segmento similar</span>
+            </td>
+          </tr>
+          <tr data-type="directa">
+            <td><strong>Procafés (Junín)</strong></td>
+            <td><span class="badge badge-direct">Directa</span></td>
+            <td>Satipo, Junín</td>
+            <td>Cooperativa cafetalera, volumen, precio accesible</td>
+            <td>Sin fuerte presencia digital individual</td>
+            <td>S/30–70 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:45%"></div></div>
+              <span style="font-size:11px;">Media-baja — diferente nicho</span>
+            </td>
+          </tr>
+          <tr data-type="indirecta">
+            <td><strong>Altomayo</strong></td>
+            <td><span class="badge badge-indirect">Indirecta</span></td>
+            <td>San Martín</td>
+            <td>Premium accesible, awareness masivo, marca emocional</td>
+            <td>500K+ Instagram, Meta Ads masivo, TV, e-commerce activo</td>
+            <td>S/25–55 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:65%"></div></div>
+              <span style="font-size:11px;">Media — diferente tier</span>
+            </td>
+          </tr>
+          <tr data-type="indirecta">
+            <td><strong>Origin Coffee Lab</strong></td>
+            <td><span class="badge badge-indirect">Indirecta</span></td>
+            <td>Cajamarca</td>
+            <td>Especialidad, single origin, mercado Lima premium</td>
+            <td>Instagram muy activo, branding premium, e-commerce</td>
+            <td>S/60–140 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+              <span style="font-size:11px;">Media — compite en Lima premium</span>
+            </td>
+          </tr>
+          <tr data-type="indirecta">
+            <td><strong>Cafetal</strong></td>
+            <td><span class="badge badge-indirect">Indirecta</span></td>
+            <td>Lima (Rímac) / Chanchamayo</td>
+            <td>Líder mercado masivo, tradición 55+ años, café de verdad</td>
+            <td>Web activa, presencia supermercados masiva, maratones</td>
+            <td>S/15–35 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+              <span style="font-size:11px;">Baja — diferente segmento</span>
+            </td>
+          </tr>
+          <tr data-type="general">
+            <td><strong>Nescafé (Nestlé)</strong></td>
+            <td><span class="badge badge-general">General</span></td>
+            <td>Multinacional</td>
+            <td>Líder absoluto café soluble (47.5%), masivo, precio accesible</td>
+            <td>Presupuesto masivo global, TV, todas las plataformas</td>
+            <td>S/10–25 (200g)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:30%"></div></div>
+              <span style="font-size:11px;">Baja — diferente categoría</span>
+            </td>
+          </tr>
+          <tr data-type="general">
+            <td><strong>Juan Valdez (Colombia)</strong></td>
+            <td><span class="badge badge-general">General</span></td>
+            <td>Colombia</td>
+            <td>Premium internacional, especialidad, marca país Colombia</td>
+            <td>E-commerce fuerte, tiendas físicas Lima, RRSS activas</td>
+            <td>S/45–90 (1kg)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:55%"></div></div>
+              <span style="font-size:11px;">Media — competidor aspiracional</span>
+            </td>
+          </tr>
+          <tr data-type="general">
+            <td><strong>Starbucks (EE.UU.)</strong></td>
+            <td><span class="badge badge-general">General</span></td>
+            <td>EE.UU.</td>
+            <td>Experiencia premium masificada, 100+ tiendas Perú</td>
+            <td>App propia, RRSS masiva, loyalty program</td>
+            <td>S/18–35 (250g retail)</td>
+            <td>
+              <div class="score-bar"><div class="score-fill" style="width:35%"></div></div>
+              <span style="font-size:11px;">Baja-media — diferente propuesta</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-grid-2">
+        <div class="chart-wrap">
+          <div class="chart-title">Posicionamiento Precio vs Calidad</div>
+          <div class="chart-subtitle">Mapa perceptual del mercado cafetalero peruano</div>
+          <canvas id="posicionamientoChart" height="280"></canvas>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-title">Score Digital Competidores (0–100)</div>
+          <div class="chart-subtitle">Presencia y madurez digital estimada</div>
+          <canvas id="digitalScore" height="280"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PLAN ESTRATÉGICO -->
+<!-- ============================================================ -->
+<div id="sec-estrategia" class="section" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Hoja de Ruta 2026–2028</div>
+      <h2 class="section-title">Plan Estratégico de Crecimiento</h2>
+      <p class="section-desc">Plan realista y por fases para el posicionamiento y expansión de Café Narsa en el mercado nacional e internacional. Tres fases con objetivos medibles y recursos definidos.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-phase">Fase 1 · Q3 2026 — Q1 2027 (6 meses)</div>
+          <div class="timeline-title">🏗️ Fundación Digital y Branding</div>
+          <div class="timeline-body">
+            <strong>Objetivo:</strong> Construir los pilares digitales y la identidad de marca premium que Narsa necesita para competir en el mercado consumer.<br><br>
+            <strong>Acciones concretas:</strong><br>
+            • Rediseño completo de narsa.com.pe — web con tienda online, blog SEO, catálogo exportación en inglés/español<br>
+            • Nuevo packaging premium para líneas Origen, Reserva y Ecoeficiencia con QR de trazabilidad<br>
+            • Activación de Instagram y TikTok con calendario de contenido semanal (Community Manager)<br>
+            • Instalación de Pixel Meta, Google Analytics 4 y sistema CRM básico<br>
+            • Desarrollo del programa "Narsa Partner Café" con 20 cafeterías Lima/Huancayo<br>
+            • Presencia en Expocafé 2026 con stand propio y lanzamiento oficial de nueva imagen<br>
+            • Inicio de campañas Meta Ads — awareness + conversión básica
+          </div>
+          <div class="timeline-kpis">
+            <span class="kpi-tag">Web: 5K visitas/mes</span>
+            <span class="kpi-tag">IG: 2K seguidores</span>
+            <span class="kpi-tag">TikTok: 500 fans</span>
+            <span class="kpi-tag">20 cafeterías B2B</span>
+            <span class="kpi-tag">Inversión: S/25,000</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-phase">Fase 2 · Q2 2027 — Q4 2027 (9 meses)</div>
+          <div class="timeline-title">🚀 Posicionamiento y Escala</div>
+          <div class="timeline-body">
+            <strong>Objetivo:</strong> Consolidar Narsa como la marca de café especial de Selva Central de referencia en Lima y ciudades clave del interior.<br><br>
+            <strong>Acciones concretas:</strong><br>
+            • Lanzamiento modelo de suscripción mensual "Caja de la Cosecha Narsa" — 200 suscriptores<br>
+            • Campaña de influencer marketing con 5 baristas y 3 foodbloggers de alcance Lima<br>
+            • Entrada a retail moderno: Wong Gourmet, Vivanda, La Colonia (sección premium)<br>
+            • Pop-up experience mensual en Miraflores/San Isidro — cata + venta directa<br>
+            • Activación TikTok Ads con #NarsaDeOrigen — meta 100K impresiones/mes<br>
+            • Certificación USDA Organic o UTZ para línea Ecoeficiencia (apertura mercados)<br>
+            • Desarrollo página de exportación B2B en inglés con formulario de importadores<br>
+            • Primer video documental "La Ruta del Café Narsa" — 3 minutos, YouTube + RRSS
+          </div>
+          <div class="timeline-kpis">
+            <span class="kpi-tag">Web: 15K visitas/mes</span>
+            <span class="kpi-tag">IG: 8K seguidores</span>
+            <span class="kpi-tag">TikTok: 5K fans</span>
+            <span class="kpi-tag">200 suscriptores</span>
+            <span class="kpi-tag">3 cadenas retail</span>
+            <span class="kpi-tag">Inversión: S/60,000</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-phase">Fase 3 · Q1 2028 — Q4 2028 (12 meses)</div>
+          <div class="timeline-title">🌍 Expansión y Liderazgo de Marca</div>
+          <div class="timeline-body">
+            <strong>Objetivo:</strong> Narsa se consolida como marca nacional de referencia en café premium y acelera la exportación de valor agregado (café tostado/terminado) a mercados internacionales.<br><br>
+            <strong>Acciones concretas:</strong><br>
+            • Apertura de tienda propia/experiencial en Lima (Miraflores o Barranco) — flagship store<br>
+            • Lanzamiento de línea de cápsulas Narsa compatibles Nespresso/compatible<br>
+            • Exportación de café tostado terminado (valor agregado) a EE.UU. y Alemania<br>
+            • Podcast "El Café de la Selva" — 20 episodios, top charts gastronómicos Spotify Perú<br>
+            • Co-branding con restaurante peruano top (Lima o internacional) — "El Café de Maido"<br>
+            • Premio al Mejor Café Especial del Concurso Nacional — participación activa<br>
+            • Turismo cafetalero Narsa: paquete "Visita la Finca" con alianza operador turístico<br>
+            • Meta: 1,000 suscriptores, 20K IG, 30K TikTok, 5 tiendas propias distribución Lima
+          </div>
+          <div class="timeline-kpis">
+            <span class="kpi-tag">Ventas DTC: S/200K/año</span>
+            <span class="kpi-tag">IG: 20K seguidores</span>
+            <span class="kpi-tag">TikTok: 30K fans</span>
+            <span class="kpi-tag">1K suscriptores</span>
+            <span class="kpi-tag">Exportación terminado</span>
+            <span class="kpi-tag">Inversión: S/120,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Proyección de Crecimiento Café Narsa — Indicadores Clave 2026–2028</div>
+        <div class="chart-subtitle">Elaborado por Yosif Bados &amp; Germix Bados | Proyecciones basadas en benchmarks del sector cafetalero peruano</div>
+        <canvas id="crecimientoChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MARKETING 360° -->
+<!-- ============================================================ -->
+<div id="sec-mkt360" class="section section-alt" style="display:none;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Marketing Integrado</div>
+      <h2 class="section-title">Marketing Tradicional vs Digital — 360°</h2>
+      <p class="section-desc">Análisis comparativo y complementario del marketing tradicional y digital para Café Narsa. Ambos canales deben coexistir de forma sinérgica para maximizar el alcance y la conversión.</p>
+    </div>
+
+    <div class="comp-cols reveal">
+      <div class="trad-card">
+        <div class="mkt-title">🟢 Marketing Tradicional</div>
+        <div class="mkt-item">
+          <strong>Evento / Feria</strong>
+          Expocafé Perú (Lima, agosto), Feria Gastronómica Lima, Festival del Café Chanchamayo. Presencia con stand propio, degustaciones y venta directa. ROI demostrable en conexiones B2B.
+        </div>
+        <div class="mkt-item">
+          <strong>Punto de Venta (PDV)</strong>
+          Material POP premium en tiendas socias: display de marca, tarjetas de menú "Origen Narsa", sampling en cafeterías B2B. Visibilidad física que refuerza el digital.
+        </div>
+        <div class="mkt-item">
+          <strong>Relaciones Públicas</strong>
+          Notas de prensa en El Comercio (sección Provecho/Gastro), Gestión (agro), Cafelab.pe, La República. Historias humanas: Julio Arévalo, las 3,000 familias, los 90 puntos SCA.
+        </div>
+        <div class="mkt-item">
+          <strong>Marketing Directo / Mailing</strong>
+          Base de datos de cafeterías, importadores y distribuidores. Newsletter mensual con novedades de cosecha, nuevos microlotes, precios y contenido educativo del café.
+        </div>
+        <div class="mkt-item">
+          <strong>Turismo y Experiencial</strong>
+          "Visita la Finca Narsa" — paquete tour Chanchamayo. Experiencia directa del origen. Genera contenido UGC auténtico y fideliza al consumidor consciente.
+        </div>
+      </div>
+      <div class="digital-card">
+        <div class="mkt-title">🔵 Marketing Digital</div>
+        <div class="mkt-item">
+          <strong>SEO + Content Marketing</strong>
+          Blog narsa.com.pe con guías de café especialidad, información de origen, recetas. Meta: top 3 Google para "café Chanchamayo", "café especial Junín", "microlotes café Perú".
+        </div>
+        <div class="mkt-item">
+          <strong>Social Media Orgánico</strong>
+          Instagram (reels de origen y proceso), TikTok (viral behind-the-scenes), LinkedIn (B2B exportación). Calendario editorial semanal con 5–7 posts por canal.
+        </div>
+        <div class="mkt-item">
+          <strong>E-commerce + D2C</strong>
+          Tienda online con catálogo completo, suscripción mensual, checkout optimizado. Integración con MercadoLibre, Rappi, WhatsApp Business para máxima cobertura.
+        </div>
+        <div class="mkt-item">
+          <strong>Paid Media (Meta + Google)</strong>
+          Campañas de awareness para audiencias premium Lima. Retargeting a visitantes web. Google Ads para captura de demanda activa "comprar café especial" y keywords B2B.
+        </div>
+        <div class="mkt-item">
+          <strong>Email Marketing + CRM</strong>
+          Automatización de bienvenida, nurturing de suscriptores, recuperación de carritos abandonados. Segmentación por tipo de cliente: B2C, HoReCa, exportador.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;" class="reveal">
+      <div class="chart-wrap">
+        <div class="chart-title">Mix Recomendado de Inversión Marketing — Tradicional vs Digital (Año 1)</div>
+        <div class="chart-subtitle">Complementariedad de canales para máximo ROI | Presupuesto total: S/150,000 año 1</div>
+        <canvas id="mktMixChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; padding: 30px; background: var(--blanco); border-radius: 12px; box-shadow: var(--sombra);" class="reveal">
+      <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--cafe-oscuro); margin-bottom: 16px;">🎯 KPIs Maestros del Plan 360° — Café Narsa</div>
+      <div class="card-grid">
+        <div style="padding: 16px; background: var(--cafe-claro); border-radius: 8px; border-left: 3px solid var(--verde-selva);">
+          <div style="font-weight:700; color: var(--cafe-oscuro); margin-bottom:8px;">Awareness</div>
+          <div style="font-size:13px; color: var(--texto-secundario); line-height:1.6;">Brand awareness Lima: 5% (Año 1) → 15% (Año 2) → 30% (Año 3)<br>Alcance mensual RRSS: 50K (A1) → 200K (A2) → 500K (A3)</div>
+        </div>
+        <div style="padding: 16px; background: var(--cafe-claro); border-radius: 8px; border-left: 3px solid #0d3d6e;">
+          <div style="font-weight:700; color: var(--cafe-oscuro); margin-bottom:8px;">Adquisición</div>
+          <div style="font-size:13px; color: var(--texto-secundario); line-height:1.6;">CPA B2C &lt;S/15 | CPL B2B &lt;S/25<br>Nuevos clientes mes: 50 (A1) → 200 (A2) → 500 (A3)<br>Tráfico web: 5K → 15K → 35K visitas/mes</div>
+        </div>
+        <div style="padding: 16px; background: var(--cafe-claro); border-radius: 8px; border-left: 3px solid var(--cafe-dorado);">
+          <div style="font-weight:700; color: var(--cafe-oscuro); margin-bottom:8px;">Conversión</div>
+          <div style="font-size:13px; color: var(--texto-secundario); line-height:1.6;">CR e-commerce: 1.5% (A1) → 2.5% (A2) → 3.5% (A3)<br>ROAS Meta Ads: 3x (A1) → 5x (A2) → 7x (A3)<br>Suscriptores: 50 → 200 → 1,000</div>
+        </div>
+        <div style="padding: 16px; background: var(--cafe-claro); border-radius: 8px; border-left: 3px solid #8e44ad;">
+          <div style="font-weight:700; color: var(--cafe-oscuro); margin-bottom:8px;">Retención</div>
+          <div style="font-size:13px; color: var(--texto-secundario); line-height:1.6;">Tasa retención B2C: 40% (A1) → 55% (A2) → 65% (A3)<br>NPS target: &gt;60 desde año 1<br>LTV cliente: S/250 (A1) → S/450 (A2) → S/700 (A3)</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px; padding: 16px; background: linear-gradient(90deg, var(--cafe-negro), var(--cafe-oscuro)); color: var(--cafe-crema); border-radius: 8px; font-size: 13px; line-height: 1.7;">
+        <strong style="color: var(--cafe-miel);">📋 Elaborado por: Yosif Bados &amp; Germix Bados — Mayo 2026</strong><br>
+        Análisis desarrollado con información pública verificada de: Cafelab.pe, El Comercio/Gestión, Cámara Peruana del Café y Cacao (CamCafePeru), MIDAGRI, ADEX, narsa.com.pe, ICO, Infobae Perú, datos históricos de exportación (2022–2026). Este documento tiene fines estratégicos y de consultoría para el posicionamiento de la marca Café Narsa en el mercado peruano e internacional.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROPUESTA COMERCIAL -->
+<!-- ============================================================ -->
+<div id="sec-propuesta" style="display:none;">
+
+  <!-- PORTADA PROPUESTA -->
+  <div class="prop-cover">
+    <div class="prop-cover-inner">
+      <div class="prop-cover-top">
+        <img src="https://narsa.com.pe/web/1662525573.png" alt="Logo Narsa" class="prop-cover-logo">
+        <div class="prop-cover-tag">Propuesta Comercial · Mayo 2026</div>
+      </div>
+      <h2 class="prop-cover-h">
+        Gestión Integral de<br>
+        <em>Marketing Digital</em><br>
+        para Café Narsa
+      </h2>
+      <div class="prop-cover-divider"></div>
+      <p class="prop-cover-sub">
+        Propuesta de servicios profesionales en estrategia digital, gestión de comunidades, campañas de pauta, diseño gráfico y presencia web — orientada a posicionar Narsa como la marca de café especial de referencia en la Selva Central del Perú.
+      </p>
+      <div class="prop-cover-bottom">
+        <div class="prop-cover-from">
+          <span>Propuesta elaborada por</span>
+          <strong>Yosif Bados</strong>
+          Consultor de Marketing Digital<br>
+          WhatsApp: <a href="https://wa.me/51929411000" style="color: var(--cafe-dorado); text-decoration:none;">+51 929 411 000</a><br>
+          Facturación: Recibos por Honorarios
+        </div>
+        <div class="prop-price-badge">
+          <div class="prop-price-val">S/ 4,200</div>
+          <div class="prop-price-label">Plan profesional / mes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="prop-section reveal">
+    <div class="prop-inner">
+      <div class="section-tag">01 · Diagnóstico y Contexto</div>
+      <h2 class="section-title">Por qué este momento<br>es el indicado para Narsa</h2>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-intro">
+        <div class="prop-intro-quote">
+          "Narsa tiene uno de los productos más excepcionales de la Selva Central: más de 90 puntos SCA, 30 años de trayectoria, 3,000 familias productoras y ecoeficiencia real. El problema no es el café. Es que casi nadie lo sabe."
+        </div>
+        <div class="prop-intro-body">
+          El análisis de marketing estratégico realizado para Narsa revela una brecha significativa entre la calidad real del producto y su visibilidad digital. El mercado de café especial en el Perú crece sostenidamente, los precios están en máximos históricos ($438/quintal, mayo 2025), y el consumidor urbano busca exactamente lo que Narsa tiene para ofrecer: origen, trazabilidad, calidad verificable y sostenibilidad. Solo falta comunicarlo de manera consistente y profesional.<br><br>
+          Esta propuesta parte de un diagnóstico ya realizado — no de suposiciones. Cada servicio propuesto responde a una brecha específica identificada en el análisis AMOFHIT, FODA y el comparativo digital de competencia.
+        </div>
+      </div>
+
+      <div class="prop-summary-bar">
+        <div class="prop-sum-item">
+          <div class="prop-sum-label">Servicios integrados</div>
+          <div class="prop-sum-val">5 pilares</div>
+        </div>
+        <div class="prop-sum-item">
+          <div class="prop-sum-label">Dedicación mensual</div>
+          <div class="prop-sum-val">40–60 hrs</div>
+        </div>
+        <div class="prop-sum-item">
+          <div class="prop-sum-label">Modalidad</div>
+          <div class="prop-sum-val">Retainer</div>
+        </div>
+        <div class="prop-sum-item">
+          <div class="prop-sum-label">Facturación</div>
+          <div class="prop-sum-val">RxH</div>
+        </div>
+        <div class="prop-sum-item">
+          <div class="prop-sum-label">Plan recomendado</div>
+          <div class="prop-sum-val">S/ 4,200</div>
+        </div>
+      </div>
+
+      <div class="section-tag">02 · Competencias</div>
+      <h2 class="section-title">Lo que aporto<br>a esta alianza</h2>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-why-grid">
+        <div class="prop-why-card">
+          <div class="prop-why-title">Estrategia basada en análisis real</div>
+          <div class="prop-why-body">El diagnóstico estratégico completo de Narsa ya está hecho: FODA, PESTEL, AMOFHIT, análisis de competencia, 4P y plan de crecimiento 2026–2028. No comienzo desde cero — comienzo con un plan claro listo para ejecutar.</div>
+        </div>
+        <div class="prop-why-card">
+          <div class="prop-why-title">Gestión de Meta Ads con foco en rentabilidad</div>
+          <div class="prop-why-body">Experiencia en campañas de Meta Ads orientadas a ROAS real y protección del cash flow. Optimización por resultados medibles, no solo métricas de vanidad. Conocimiento del mercado B2C y B2B para el sector cafetalero.</div>
+        </div>
+        <div class="prop-why-card">
+          <div class="prop-why-title">Diseño gráfico e identidad visual</div>
+          <div class="prop-why-body">Capacidad para crear piezas visuales alineadas a la identidad premium que Narsa merece: contenido para redes sociales, material de ventas para cafeterías, packaging conceptual y guías de estilo de marca.</div>
+        </div>
+        <div class="prop-why-card">
+          <div class="prop-why-title">Community management estratégico</div>
+          <div class="prop-why-body">No solo publicar. Construir una comunidad alrededor del café Narsa — storytelling de origen, contenido educativo, engagement genuino con el consumidor consciente que busca trazabilidad y calidad.</div>
+        </div>
+        <div class="prop-why-card">
+          <div class="prop-why-title">Desarrollo web y e-commerce</div>
+          <div class="prop-why-body">Rediseño y optimización de narsa.com.pe con tienda online, catálogo de exportación B2B en inglés y español, blog SEO y herramientas de conversión para capturar demanda activa.</div>
+        </div>
+        <div class="prop-why-card">
+          <div class="prop-why-title">Visión de marca integral</div>
+          <div class="prop-why-body">Narsa no es solo una empresa de café — es la historia de Julio Arévalo, 30 años de trabajo, 3,000 familias y calidad extraordinaria. Esa historia hay que contarla de manera que conecte emocionalmente con el consumidor final.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div class="prop-section prop-section-alt reveal">
+    <div class="prop-inner">
+      <div class="section-tag">03 · Alcance del Trabajo</div>
+      <h2 class="section-title">Los 5 pilares del servicio</h2>
+      <p class="section-desc">Cada pilar responde a una brecha identificada en el diagnóstico. Haz clic en cada uno para ver los entregables en detalle.</p>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-service-block">
+        <div class="prop-service-header" onclick="togglePropService(this)">
+          <div class="prop-service-left">
+            <div>
+              <div class="prop-service-name">Community Management y Contenido</div>
+              <div class="prop-service-sub">Instagram · TikTok · Facebook · LinkedIn</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div>
+              <div class="prop-service-price-val">S/ 1,200</div>
+              <div class="prop-service-price-label">/ mes</div>
+            </div>
+            <div class="prop-service-arrow">▼</div>
+          </div>
+        </div>
+        <div class="prop-service-body open">
+          <ul class="prop-deliverables">
+            <li><span class="prop-check">▸</span>Calendario editorial mensual (20–28 publicaciones entre todas las plataformas)</li>
+            <li><span class="prop-check">▸</span>Creación de contenido gráfico y copywriting para Instagram, TikTok, Facebook y LinkedIn</li>
+            <li><span class="prop-check">▸</span>Producción de Reels y TikToks con guión y edición básica (8 videos por mes)</li>
+            <li><span class="prop-check">▸</span>Gestión de comentarios, mensajes directos y comunidad (respuesta en menos de 24 horas)</li>
+            <li><span class="prop-check">▸</span>Stories diarias en Instagram en días activos</li>
+            <li><span class="prop-check">▸</span>Reporte mensual de métricas: alcance, engagement, crecimiento de seguidores</li>
+            <li><span class="prop-check">▸</span>Estrategia de hashtags y optimización de perfiles por plataforma</li>
+          </ul>
+          <div class="prop-hrs">Dedicación estimada: 18–22 hrs/mes</div>
+        </div>
+      </div>
+
+      <div class="prop-service-block">
+        <div class="prop-service-header" onclick="togglePropService(this)">
+          <div class="prop-service-left">
+            <div>
+              <div class="prop-service-name">Gestión de Meta Ads (Facebook e Instagram)</div>
+              <div class="prop-service-sub">Awareness · Conversión · Retargeting · Lead Gen B2B</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div>
+              <div class="prop-service-price-val">S/ 900</div>
+              <div class="prop-service-price-label">/ mes (+ presupuesto de pauta)</div>
+            </div>
+            <div class="prop-service-arrow">▼</div>
+          </div>
+        </div>
+        <div class="prop-service-body">
+          <ul class="prop-deliverables">
+            <li><span class="prop-check">▸</span>Configuración y mantenimiento de Business Manager, Pixel Meta y catálogo de productos</li>
+            <li><span class="prop-check">▸</span>Creación de campañas: Awareness, Tráfico, Conversión e-commerce y generación de leads B2B</li>
+            <li><span class="prop-check">▸</span>Segmentación de audiencias: custom audiences, lookalike y retargeting</li>
+            <li><span class="prop-check">▸</span>Creación de piezas publicitarias (copy y diseño para anuncios)</li>
+            <li><span class="prop-check">▸</span>Optimización semanal de conjuntos de anuncios con bajo rendimiento</li>
+            <li><span class="prop-check">▸</span>A/B testing de creativos y audiencias</li>
+            <li><span class="prop-check">▸</span>Reporte quincenal: ROAS, CPC, CTR, CPL, presupuesto ejecutado vs meta</li>
+          </ul>
+          <div class="prop-hrs">Dedicación estimada: 10–14 hrs/mes · Presupuesto de pauta recomendado: S/ 2,000–4,000/mes (no incluido en el retainer)</div>
+        </div>
+      </div>
+
+      <div class="prop-service-block">
+        <div class="prop-service-header" onclick="togglePropService(this)">
+          <div class="prop-service-left">
+            <div>
+              <div class="prop-service-name">Diseño Gráfico e Identidad Visual</div>
+              <div class="prop-service-sub">Branding · Redes Sociales · Material comercial</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div>
+              <div class="prop-service-price-val">S/ 800</div>
+              <div class="prop-service-price-label">/ mes</div>
+            </div>
+            <div class="prop-service-arrow">▼</div>
+          </div>
+        </div>
+        <div class="prop-service-body">
+          <ul class="prop-deliverables">
+            <li><span class="prop-check">▸</span>Manual de identidad visual Narsa: paleta, tipografías, logo guidelines y tono visual</li>
+            <li><span class="prop-check">▸</span>Plantillas de contenido para Instagram, TikTok y LinkedIn</li>
+            <li><span class="prop-check">▸</span>Piezas para campañas pagadas: banners, carruseles y stories para anuncios</li>
+            <li><span class="prop-check">▸</span>Conceptualización de packaging premium (brief y mockups para impresión)</li>
+            <li><span class="prop-check">▸</span>Material de presentación para clientes B2B y cafeterías: brochure y carta de productos</li>
+            <li><span class="prop-check">▸</span>Hasta 30 piezas gráficas por mes incluidas en este servicio</li>
+          </ul>
+          <div class="prop-hrs">Dedicación estimada: 10–14 hrs/mes</div>
+        </div>
+      </div>
+
+      <div class="prop-service-block">
+        <div class="prop-service-header" onclick="togglePropService(this)">
+          <div class="prop-service-left">
+            <div>
+              <div class="prop-service-name">Web y E-commerce</div>
+              <div class="prop-service-sub">narsa.com.pe · Tienda online · SEO · Blog</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div>
+              <div class="prop-service-price-val">S/ 600</div>
+              <div class="prop-service-price-label">/ mes (mantenimiento)</div>
+            </div>
+            <div class="prop-service-arrow">▼</div>
+          </div>
+        </div>
+        <div class="prop-service-body">
+          <ul class="prop-deliverables">
+            <li><span class="prop-check">▸</span><strong>Setup inicial (mes 1, cargo único S/ 2,500):</strong> Rediseño completo de narsa.com.pe con tienda online, catálogo B2B en inglés y español, formulario de importadores y blog SEO</li>
+            <li><span class="prop-check">▸</span>Mantenimiento mensual: actualización de productos, precios, stock y publicación de 2 artículos de blog por mes</li>
+            <li><span class="prop-check">▸</span>Instalación y configuración de Google Analytics 4, Search Console y Pixel Meta</li>
+            <li><span class="prop-check">▸</span>Optimización SEO on-page con keywords objetivo: "café Chanchamayo", "café especial Perú", "microlotes Junín"</li>
+            <li><span class="prop-check">▸</span>Reporte mensual de tráfico, conversiones y posicionamiento orgánico</li>
+          </ul>
+          <div class="prop-hrs">Dedicación estimada: 6–8 hrs/mes (mantenimiento) · Setup inicial: aprox. 25 hrs</div>
+        </div>
+      </div>
+
+      <div class="prop-service-block">
+        <div class="prop-service-header" onclick="togglePropService(this)">
+          <div class="prop-service-left">
+            <div>
+              <div class="prop-service-name">Estrategia y Planificación Mensual</div>
+              <div class="prop-service-sub">Dirección estratégica · Reporting · OKRs · Reuniones</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div>
+              <div class="prop-service-price-val">S/ 500</div>
+              <div class="prop-service-price-label">/ mes</div>
+            </div>
+            <div class="prop-service-arrow">▼</div>
+          </div>
+        </div>
+        <div class="prop-service-body">
+          <ul class="prop-deliverables">
+            <li><span class="prop-check">▸</span>Reunión de planificación mensual (1 hora) para alinear objetivos y prioridades del mes</li>
+            <li><span class="prop-check">▸</span>Reunión quincenal de seguimiento (30 minutos) con revisión de métricas y ajustes</li>
+            <li><span class="prop-check">▸</span>Dashboard mensual de KPIs: alcance, engagement, ROAS, tráfico web, conversiones</li>
+            <li><span class="prop-check">▸</span>Plan de contenido del mes siguiente, entregado la última semana de cada mes</li>
+            <li><span class="prop-check">▸</span>Propuestas de acciones tácticas: campañas estacionales, lanzamientos y activaciones</li>
+            <li><span class="prop-check">▸</span>Comunicación continua vía WhatsApp con respuesta en menos de 4 horas en horario laboral</li>
+          </ul>
+          <div class="prop-hrs">Dedicación estimada: 4–6 hrs/mes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANES -->
+  <div class="prop-section reveal">
+    <div class="prop-inner">
+      <div class="section-tag">04 · Planes y Precios</div>
+      <h2 class="section-title">Tres niveles de inversión<br>según el alcance deseado</h2>
+      <p class="section-desc">El plan Profesional es el recomendado para el año 1. Incluye todos los canales necesarios para construir la presencia digital que Narsa necesita.</p>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-plans">
+        <div class="prop-plan esencial">
+          <div class="prop-plan-name">Esencial</div>
+          <div class="prop-plan-price">S/ 2,500</div>
+          <div class="prop-plan-currency">soles/mes · sin IGV</div>
+          <ul class="prop-plan-list">
+            <li><span class="prop-tick">▸</span>Community Manager (Instagram + Facebook)</li>
+            <li><span class="prop-tick">▸</span>12 piezas gráficas por mes</li>
+            <li><span class="prop-tick">▸</span>Gestión Meta Ads básica</li>
+            <li><span class="prop-tick">▸</span>Reporte mensual básico</li>
+            <li><span class="prop-cross">–</span><span style="opacity:0.45;">TikTok y LinkedIn</span></li>
+            <li><span class="prop-cross">–</span><span style="opacity:0.45;">Web y e-commerce</span></li>
+            <li><span class="prop-cross">–</span><span style="opacity:0.45;">Branding completo</span></li>
+          </ul>
+          <div class="prop-plan-hrs">~20 hrs/mes</div>
+        </div>
+
+        <div class="prop-plan profesional">
+          <div class="prop-plan-badge">RECOMENDADO</div>
+          <div class="prop-plan-name">Profesional</div>
+          <div class="prop-plan-price">S/ 4,200</div>
+          <div class="prop-plan-currency" style="color:rgba(245,230,200,0.5);">soles/mes · sin IGV</div>
+          <ul class="prop-plan-list" style="color:var(--cafe-crema);">
+            <li><span class="prop-tick">▸</span>CM completo (Instagram, TikTok, Facebook, LinkedIn)</li>
+            <li><span class="prop-tick">▸</span>30 piezas gráficas por mes</li>
+            <li><span class="prop-tick">▸</span>Gestión Meta Ads completa</li>
+            <li><span class="prop-tick">▸</span>Diseño gráfico mensual</li>
+            <li><span class="prop-tick">▸</span>Mantenimiento web mensual</li>
+            <li><span class="prop-tick">▸</span>Estrategia y dashboard mensual</li>
+            <li><span class="prop-tick">▸</span>8 Reels y TikToks al mes</li>
+            <li><span class="prop-cross">–</span><span style="opacity:0.3;">Setup web inicial (cargo aparte)</span></li>
+          </ul>
+          <div class="prop-plan-hrs">~45 hrs/mes</div>
+        </div>
+
+        <div class="prop-plan growth">
+          <div class="prop-plan-badge">GROWTH</div>
+          <div class="prop-plan-name">Growth</div>
+          <div class="prop-plan-price">S/ 5,800</div>
+          <div class="prop-plan-currency" style="color:rgba(245,230,200,0.4);">soles/mes · sin IGV</div>
+          <ul class="prop-plan-list" style="color:var(--cafe-crema);">
+            <li><span class="prop-tick">▸</span>Todo el plan Profesional incluido</li>
+            <li><span class="prop-tick">▸</span>Google Ads (Search + Display)</li>
+            <li><span class="prop-tick">▸</span>TikTok Ads gestión</li>
+            <li><span class="prop-tick">▸</span>Email marketing mensual</li>
+            <li><span class="prop-tick">▸</span>2 artículos de blog SEO por mes</li>
+            <li><span class="prop-tick">▸</span>Coordinación de influencers</li>
+            <li><span class="prop-tick">▸</span>Reportes semanales</li>
+            <li><span class="prop-tick">▸</span>Setup WhatsApp Business</li>
+          </ul>
+          <div class="prop-plan-hrs">~60 hrs/mes</div>
+        </div>
+      </div>
+
+      <!-- ADICIONALES -->
+      <div class="section-tag" style="margin-top:40px;">05 · Servicios Puntuales</div>
+      <h2 class="section-title">Servicios adicionales<br>fuera del retainer</h2>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-adicion-grid">
+        <div class="prop-adicion">
+          <div>
+            <div class="prop-adicion-name">Setup web completo (narsa.com.pe)</div>
+            <div class="prop-adicion-desc">Rediseño, tienda online, SEO inicial y catálogo B2B</div>
+          </div>
+          <div class="prop-adicion-price">S/ 2,500<br><span style="font-size:0.7rem;color:var(--texto-secundario);">pago único</span></div>
+        </div>
+        <div class="prop-adicion">
+          <div>
+            <div class="prop-adicion-name">Manual de identidad visual</div>
+            <div class="prop-adicion-desc">Logo, paleta, tipografía y brand guidelines completo</div>
+          </div>
+          <div class="prop-adicion-price">S/ 1,800<br><span style="font-size:0.7rem;color:var(--texto-secundario);">pago único</span></div>
+        </div>
+        <div class="prop-adicion">
+          <div>
+            <div class="prop-adicion-name">Video documental de origen</div>
+            <div class="prop-adicion-desc">Video 3–5 min: finca, proceso y historia Narsa. Guión y edición</div>
+          </div>
+          <div class="prop-adicion-price">S/ 1,500–2,500<br><span style="font-size:0.7rem;color:var(--texto-secundario);">por pieza</span></div>
+        </div>
+        <div class="prop-adicion">
+          <div>
+            <div class="prop-adicion-name">Landing page exportación en inglés</div>
+            <div class="prop-adicion-desc">Página dedicada para importadores extranjeros</div>
+          </div>
+          <div class="prop-adicion-price">S/ 800<br><span style="font-size:0.7rem;color:var(--texto-secundario);">pago único</span></div>
+        </div>
+        <div class="prop-adicion">
+          <div>
+            <div class="prop-adicion-name">Campaña especial (temporada/lanzamiento)</div>
+            <div class="prop-adicion-desc">Producción creativa y ads para fechas especiales</div>
+          </div>
+          <div class="prop-adicion-price">S/ 600–1,200<br><span style="font-size:0.7rem;color:var(--texto-secundario);">por campaña</span></div>
+        </div>
+        <div class="prop-adicion">
+          <div>
+            <div class="prop-adicion-name">Setup WhatsApp Business API y CRM</div>
+            <div class="prop-adicion-desc">Flujos automatizados para cafeterías y pedidos B2B</div>
+          </div>
+          <div class="prop-adicion-price">S/ 1,200<br><span style="font-size:0.7rem;color:var(--texto-secundario);">pago único</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUSTIFICACIÓN Y CONDICIONES -->
+  <div class="prop-section prop-section-alt reveal">
+    <div class="prop-inner">
+      <div class="section-tag">06 · Justificación del Precio</div>
+      <h2 class="section-title">Por qué esta inversión<br>tiene sentido para Narsa ahora</h2>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-justif-grid">
+        <div class="prop-justif-card">
+          <div class="prop-justif-title">Tarifa de mercado Lima</div>
+          <div class="prop-justif-body">Un Community Manager freelance senior en Lima cobra S/ 1,500–2,500/mes solo por redes sociales. Un gestor de Meta Ads cobra S/ 800–1,500/mes. Un diseñador gráfico cobra S/ 700–1,200/mes. Contratar estos tres roles por separado costaría S/ 4,500–7,000/mes mínimo.</div>
+        </div>
+        <div class="prop-justif-card">
+          <div class="prop-justif-title">Retorno esperado</div>
+          <div class="prop-justif-body">Con Meta Ads bien gestionados y un ROAS conservador de 3x, una inversión de S/ 2,500/mes en pauta generaría S/ 7,500 en ventas B2C. Ese retorno solo ya cubre el retainer mensual, y el canal B2B de cafeterías es adicional.</div>
+        </div>
+        <div class="prop-justif-card">
+          <div class="prop-justif-title">Valor de la hora</div>
+          <div class="prop-justif-body">A S/ 4,200/mes por 45 horas de trabajo, el costo por hora es S/ 93. La tarifa de consultor de marketing digital especializado en el Perú varía entre S/ 80–180/hr. Se recibe trabajo integrado a tarifa competitiva y con visión estratégica.</div>
+        </div>
+        <div class="prop-justif-card">
+          <div class="prop-justif-title">Contexto de precios históricos</div>
+          <div class="prop-justif-body">Con precios a $438/quintal (mayo 2025, máximo en 50 años), Narsa tiene el mejor flujo financiero en décadas. Construir posicionamiento de marca cuando el flujo es positivo es la decisión estratégica correcta — no esperar a que los precios bajen.</div>
+        </div>
+        <div class="prop-justif-card">
+          <div class="prop-justif-title">Especialización en el rubro</div>
+          <div class="prop-justif-body">No es un freelance genérico. Es un consultor que ya realizó el análisis estratégico profundo de Narsa, entiende el mercado del café peruano y tiene un plan de acción específico listo para ejecutar desde el primer mes.</div>
+        </div>
+        <div class="prop-justif-card">
+          <div class="prop-justif-title">Valor compuesto a largo plazo</div>
+          <div class="prop-justif-body">Cada seguidor ganado, cada artículo posicionado en Google y cada cliente captado acumula valor para los años siguientes. La construcción de marca no tiene retorno inmediato, pero sí compuesto. El mejor momento para empezar fue ayer; el segundo mejor es hoy.</div>
+        </div>
+      </div>
+
+      <!-- CONDICIONES -->
+      <div class="section-tag" style="margin-top:40px;">07 · Condiciones Comerciales</div>
+      <h2 class="section-title">Términos del servicio</h2>
+      <div style="width:40px;height:2px;background:var(--cafe-dorado);margin:14px 0 30px;"></div>
+
+      <div class="prop-cond-block">
+        <p style="font-size:0.9rem;color:var(--texto-principal);line-height:1.7;">Términos propuestos para formalizar la relación comercial de forma clara y profesional para ambas partes.</p>
+        <div class="prop-cond-grid">
+          <div>
+            <div class="prop-cond-label">Modalidad de pago</div>
+            <div class="prop-cond-val">Retainer mensual adelantado los primeros 5 días de cada mes. Transferencia bancaria o Yape/Plin.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Tipo de comprobante</div>
+            <div class="prop-cond-val">Recibo por Honorarios. Emisión electrónica a través de SUNAT.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Período mínimo</div>
+            <div class="prop-cond-val">3 meses. El posicionamiento de marca y los resultados en SEO y pauta requieren continuidad para ser medibles.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Presupuesto de pauta</div>
+            <div class="prop-cond-val">No incluido en el retainer. Se gestiona directamente desde las cuentas de Meta, Google o TikTok Ads de Narsa.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Herramientas necesarias</div>
+            <div class="prop-cond-val">Acceso a: Business Manager, páginas de redes sociales, Google Analytics, hosting web. Narsa provee los accesos; el consultor los gestiona.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Aprobación de contenido</div>
+            <div class="prop-cond-val">El calendario de contenido se entrega con 7 días de anticipación para revisión y aprobación de Narsa antes de publicar.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Revisiones incluidas</div>
+            <div class="prop-cond-val">Hasta 2 rondas de revisión por pieza gráfica. Cambios adicionales se cotizan a S/ 80/hr.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Propiedad del contenido</div>
+            <div class="prop-cond-val">Todo el contenido producido para Narsa es propiedad de la empresa una vez pagado el retainer del mes correspondiente.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Confidencialidad</div>
+            <div class="prop-cond-val">Dispuesto a firmar NDA si Narsa lo requiere. Información de precios, clientes e importadores se maneja con absoluta reserva.</div>
+          </div>
+          <div>
+            <div class="prop-cond-label">Validez de esta propuesta</div>
+            <div class="prop-cond-val"><strong>15 días calendario desde la fecha de envío.</strong> Pasado ese plazo, los términos y precios podrían estar sujetos a revisión.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIRMA -->
+      <div class="prop-firma">
+        <div>
+          <div class="prop-firma-name">Yosif Bados</div>
+          <div class="prop-firma-role">Consultor de Marketing Digital · Lima, Perú</div>
+          <div class="prop-firma-contact">
+            WhatsApp: <a href="https://wa.me/51929411000">+51 929 411 000</a><br>
+            Facturación: Recibos por Honorarios<br>
+            Disponibilidad de inicio: inmediata<br>
+            Validez de esta propuesta: <strong style="color:var(--cafe-miel);">15 días</strong>
+          </div>
+        </div>
+        <div class="prop-firma-right">
+          <div class="prop-firma-for">Propuesta para</div>
+          <div class="prop-firma-brand">
+            <img src="https://narsa.com.pe/web/1662525573.png" alt="Logo Narsa">
+          </div>
+          <div class="prop-firma-total">
+            <div class="prop-firma-total-label">Plan recomendado · Profesional</div>
+            <div class="prop-firma-total-val">S/ 4,200 / mes</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <img src="https://narsa.com.pe/web/1662525573.png" alt="Logo Narsa" style="height:44px; filter: brightness(0) invert(1); opacity:0.7; margin-bottom:14px; display:block; margin-left:auto; margin-right:auto;">
+  <div class="footer-meta">
+    Negociaciones Agroindustrial Arévalo S.A. | Chanchamayo, Junín, Perú<br>
+    Análisis de Marketing Estratégico — Elaborado por <strong>Yosif Bados &amp; Germix Bados</strong><br>
+    Mayo 2026 | Datos verificados con fuentes públicas nacionales e internacionales
+  </div>
+</div>
+
+<script>
+// ======= PROP SERVICE TOGGLE =======
+function togglePropService(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.prop-service-arrow');
+  body.classList.toggle('open');
+  if (arrow) arrow.classList.toggle('open');
+}
+
+// ======= NAV LOGIC =======
+const sections = ['overview','foda','pestel','4p','amofhit','branding','contenido','paidmedia','growth','competencia','estrategia','mkt360','propuesta'];
+function showSection(id) {
+  sections.forEach(s => {
+    const el = document.getElementById('sec-' + s);
+    if (el) el.style.display = 'none';
+  });
+  const target = document.getElementById('sec-' + id);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', sections[i] === id);
+  });
+  setTimeout(initCharts, 100);
+  setTimeout(animateReveal, 200);
+}
+
+// ======= TABS =======
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.closest('.tab-group').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ======= FILTER COMPETENCIA =======
+function filterComp(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#compTable tbody tr').forEach(tr => {
+    if (type === 'all') { tr.style.display = ''; return; }
+    const d = tr.getAttribute('data-type');
+    tr.style.display = (d === type || d === 'all') ? '' : 'none';
+  });
+}
+
+// ======= REVEAL =======
+function animateReveal() {
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    setTimeout(() => { el.classList.add('visible'); }, i * 80);
+  });
+}
+
+// ======= CHARTS =======
+let chartsInit = {};
+function initCharts() {
+  // Overview charts
+  if (!chartsInit.produccion && document.getElementById('produccionChart')) {
+    chartsInit.produccion = new Chart(document.getElementById('produccionChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2022','2023','2024','2025','2026E'],
+        datasets: [{
+          label: 'Sacos producidos (millones)',
+          data: [3.6, 4.2, 4.0, 4.2, 4.5],
+          backgroundColor: ['#c8922a','#c8922a','#c8922a','#2d5016','#4a7c1f'],
+          borderRadius: 4
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+  }
+  if (!chartsInit.precios && document.getElementById('preciosChart')) {
+    chartsInit.precios = new Chart(document.getElementById('preciosChart'), {
+      type: 'line',
+      data: {
+        labels: ['2022','2023','2024','2025 (Mayo)','2026E'],
+        datasets: [{
+          label: 'USD/quintal',
+          data: [220, 165, 230, 438, 310],
+          borderColor: '#c8922a',
+          backgroundColor: 'rgba(200,146,42,0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 5,
+          pointBackgroundColor: '#c8922a'
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+  }
+  if (!chartsInit.marketShare && document.getElementById('marketShare')) {
+    chartsInit.marketShare = new Chart(document.getElementById('marketShare'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Nescafé','Altomayo','Cafetal','Kirma','Mónaco','Café Especial/Otros','Narsa (potencial)'],
+        datasets: [{
+          data: [47.5, 14.6, 12.4, 9.5, 4.8, 7.2, 4.0],
+          backgroundColor: ['#666','#2d5016','#5c2e0e','#8b6914','#c0392b','#0d3d6e','#c8922a'],
+          borderWidth: 2, borderColor: '#fff'
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } }
+    });
+  }
+  // FODA Radar
+  if (!chartsInit.fodaRadar && document.getElementById('fodaRadar')) {
+    chartsInit.fodaRadar = new Chart(document.getElementById('fodaRadar'), {
+      type: 'radar',
+      data: {
+        labels: ['Calidad del Producto','Sostenibilidad','Red Productores','Experiencia Sector','Presencia Digital','Canal B2C','Branding','Precio Competitivo'],
+        datasets: [
+          { label: 'Fortalezas actuales', data: [9,9,8.5,9,2,2,3,7], borderColor: '#2d5016', backgroundColor: 'rgba(45,80,22,0.15)', pointBackgroundColor: '#2d5016' },
+          { label: 'Objetivo Año 2', data: [9,9,9,9,7,7,7.5,7], borderColor: '#c8922a', backgroundColor: 'rgba(200,146,42,0.1)', pointBackgroundColor: '#c8922a' }
+        ]
+      },
+      options: { responsive: true, scales: { r: { beginAtZero: true, max: 10 } } }
+    });
+  }
+  // PESTEL
+  if (!chartsInit.pestel && document.getElementById('pestelChart')) {
+    chartsInit.pestel = new Chart(document.getElementById('pestelChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Político','Económico','Social','Tecnológico','Ecológico','Legal'],
+        datasets: [
+          { label: 'Impacto Positivo', data: [6,9,8,7,9,7], backgroundColor: '#2d5016', borderRadius: 4 },
+          { label: 'Riesgo/Amenaza', data: [4,5,3,5,5,3], backgroundColor: '#c0392b', borderRadius: 4 }
+        ]
+      },
+      options: { responsive: true, scales: { y: { beginAtZero: true, max: 10 } } }
+    });
+  }
+  // 4P presupuesto
+  if (!chartsInit.p4 && document.getElementById('presupuesto4p')) {
+    chartsInit.p4 = new Chart(document.getElementById('presupuesto4p'), {
+      type: 'pie',
+      data: {
+        labels: ['Promoción (Ads+Contenido)','Producto (Packaging+I+D)','Plaza (Canal+Logística)','Precio (Herramientas)'],
+        datasets: [{ data: [45, 25, 20, 10], backgroundColor: ['#c8922a','#2d5016','#0d3d6e','#8e44ad'], borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+  // AMOFHIT
+  if (!chartsInit.amofhit && document.getElementById('amofhitChart')) {
+    chartsInit.amofhit = new Chart(document.getElementById('amofhitChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Administración','Marketing','Operaciones','Finanzas','RRHH','Informática','Tecnología'],
+        datasets: [{
+          label: 'Score actual (0–10)',
+          data: [7.5, 2.5, 7.5, 5, 4.5, 3, 6.5],
+          backgroundColor: [
+            '#c8922a','#c0392b','#2d5016','#f39c12','#e67e22','#c0392b','#2d5016'
+          ],
+          borderRadius: 5
+        }]
+      },
+      options: { responsive: true, indexAxis: 'y', scales: { x: { beginAtZero: true, max: 10 } }, plugins: { legend: { display: false } } }
+    });
+  }
+  // Social comp
+  if (!chartsInit.socialComp && document.getElementById('socialCompChart')) {
+    chartsInit.socialComp = new Chart(document.getElementById('socialCompChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Narsa (actual)','Chanchamayo HC','Café 770','Origin Coffee Lab','Altomayo','Juan Valdez'],
+        datasets: [
+          { label: 'Instagram (K seg.)', data: [0.2, 4.5, 3.2, 6.1, 510, 180], backgroundColor: '#e1306c', borderRadius: 3 },
+          { label: 'TikTok (K seg.)', data: [0, 1.2, 2.5, 0.8, 45, 22], backgroundColor: '#000', borderRadius: 3 },
+          { label: 'Facebook (K seg.)', data: [0.5, 2.1, 1.5, 3.2, 220, 95], backgroundColor: '#1877f2', borderRadius: 3 }
+        ]
+      },
+      options: { responsive: true, scales: { y: { type: 'logarithmic' } } }
+    });
+  }
+  // Paid Media pie
+  if (!chartsInit.paidPie && document.getElementById('paidMediaPie')) {
+    chartsInit.paidPie = new Chart(document.getElementById('paidMediaPie'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Meta Ads','Influencers','Google Ads','TikTok Ads'],
+        datasets: [{ data: [36, 34, 19, 11], backgroundColor: ['#1877f2','#c8922a','#34a853','#000'], borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+  }
+  // Growth bubble - simulated as scatter
+  if (!chartsInit.growthB && document.getElementById('growthBubble')) {
+    chartsInit.growthB = new Chart(document.getElementById('growthBubble'), {
+      type: 'bubble',
+      data: {
+        datasets: [
+          { label: 'Caja Cosecha', data: [{x:500,y:85,r:15}], backgroundColor: 'rgba(200,146,42,0.7)' },
+          { label: 'Embajadores Café', data: [{x:2000,y:90,r:18}], backgroundColor: 'rgba(45,80,22,0.7)' },
+          { label: 'Concurso TikTok', data: [{x:300,y:80,r:20}], backgroundColor: 'rgba(13,61,110,0.7)' },
+          { label: 'SEO Blog', data: [{x:200,y:70,r:12}], backgroundColor: 'rgba(142,68,173,0.7)' },
+          { label: 'Pop-Up Lima', data: [{x:1500,y:75,r:14}], backgroundColor: 'rgba(192,57,43,0.7)' },
+          { label: 'WhatsApp CRM', data: [{x:400,y:65,r:13}], backgroundColor: 'rgba(230,126,34,0.7)' },
+          { label: 'Podcast Café', data: [{x:150,y:60,r:11}], backgroundColor: 'rgba(0,119,181,0.7)' },
+          { label: 'Exportación Digital', data: [{x:800,y:88,r:16}], backgroundColor: 'rgba(39,174,96,0.7)' }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: { title: { display: true, text: 'Inversión mensual (S/)' } },
+          y: { title: { display: true, text: 'Impacto potencial (0–100)' }, min: 50, max: 100 }
+        }
+      }
+    });
+  }
+  // Posicionamiento
+  if (!chartsInit.posicion && document.getElementById('posicionamientoChart')) {
+    chartsInit.posicion = new Chart(document.getElementById('posicionamientoChart'), {
+      type: 'scatter',
+      data: {
+        datasets: [
+          { label: 'Narsa ⭐', data: [{x:8,y:8.5}], backgroundColor: '#c8922a', pointRadius: 12 },
+          { label: 'Chanch. Highland', data: [{x:7.5,y:8}], backgroundColor: '#2d5016', pointRadius: 10 },
+          { label: 'Café 770', data: [{x:7,y:7.5}], backgroundColor: '#0d3d6e', pointRadius: 10 },
+          { label: 'Altomayo', data: [{x:5,y:6.5}], backgroundColor: '#e67e22', pointRadius: 10 },
+          { label: 'Cafetal', data: [{x:3,y:5}], backgroundColor: '#8b6914', pointRadius: 10 },
+          { label: 'Nescafé', data: [{x:2,y:4}], backgroundColor: '#666', pointRadius: 10 },
+          { label: 'Juan Valdez', data: [{x:6.5,y:7.8}], backgroundColor: '#8e44ad', pointRadius: 10 },
+          { label: 'Origin Coffee', data: [{x:8,y:8.2}], backgroundColor: '#16a085', pointRadius: 10 }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: { title: { display: true, text: 'Precio (1=bajo, 10=alto)' }, min: 0, max: 10 },
+          y: { title: { display: true, text: 'Calidad Percibida' }, min: 0, max: 10 }
+        }
+      }
+    });
+  }
+  // Digital Score
+  if (!chartsInit.digitalS && document.getElementById('digitalScore')) {
+    chartsInit.digitalS = new Chart(document.getElementById('digitalScore'), {
+      type: 'bar',
+      data: {
+        labels: ['Altomayo','Juan Valdez','Origin Coffee','Chanch. HC','Café 770','Narsa (actual)','Narsa (meta)'],
+        datasets: [{
+          label: 'Score Digital',
+          data: [92, 85, 78, 65, 60, 15, 70],
+          backgroundColor: ['#e67e22','#8e44ad','#16a085','#2d5016','#0d3d6e','#c0392b','#c8922a'],
+          borderRadius: 4
+        }]
+      },
+      options: { responsive: true, indexAxis: 'y', scales: { x: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } }
+    });
+  }
+  // Crecimiento
+  if (!chartsInit.crecimiento && document.getElementById('crecimientoChart')) {
+    chartsInit.crecimiento = new Chart(document.getElementById('crecimientoChart'), {
+      type: 'line',
+      data: {
+        labels: ['Q3\'26','Q4\'26','Q1\'27','Q2\'27','Q3\'27','Q4\'27','Q1\'28','Q2\'28','Q3\'28','Q4\'28'],
+        datasets: [
+          { label: 'Seguidores IG (K)', data: [0.5,1,2,3.5,5,8,10,14,17,20], borderColor: '#e1306c', tension: 0.4, fill: false },
+          { label: 'Ventas DTC (S/ miles)', data: [2,5,10,18,30,50,70,100,140,200], borderColor: '#c8922a', tension: 0.4, fill: false },
+          { label: 'Cafeterías B2B', data: [5,10,15,20,25,30,35,40,45,50], borderColor: '#2d5016', tension: 0.4, fill: false }
+        ]
+      },
+      options: { responsive: true }
+    });
+  }
+  // Mkt Mix
+  if (!chartsInit.mktMix && document.getElementById('mktMixChart')) {
+    chartsInit.mktMix = new Chart(document.getElementById('mktMixChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Meta Ads','Influencer/PR','Google Ads','TikTok Ads','Eventos/Ferias','Packaging/PDV','E-commerce setup','Contenido/CM'],
+        datasets: [
+          { label: 'Digital (S/)', data: [36000,33600,19200,10800,0,0,15000,18000], backgroundColor: '#1877f2', borderRadius: 3 },
+          { label: 'Tradicional (S/)', data: [0,0,0,0,12000,8000,0,0], backgroundColor: '#2d5016', borderRadius: 3 }
+        ]
+      },
+      options: { responsive: true, scales: { x: { stacked: false }, y: { beginAtZero: true } } }
+    });
+  }
+}
+
+// ======= INIT =======
+document.addEventListener('DOMContentLoaded', () => {
+  showSection('overview');
+  animateReveal();
+});
+</script>
+</body>
+</html>
